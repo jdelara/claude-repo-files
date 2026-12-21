@@ -219,10 +219,13 @@ the star-comparison summary.
 
 ### B. File size, reading effort, and token estimate
 
-Recreate the four-panel ECDF figure used by the paper:
+Recreate the four-panel ECDF figure used by the paper. Besides the collected
+files, it draws the size distributions estimated for all files (section K), so
+it reads the GitHub counts and the tree coverage from `size_coverage_bias.json`;
+`--no-estimates` draws the collected files only:
 
 ```console
-python scripts/claude_size_percentile_figure.py --db data/mined.db --scope exact-claude --output results/claude_size_percentile_figure.pdf --preview-output results/claude_size_percentile_figure.png
+python scripts/claude_size_percentile_figure.py --db data/mined.db --scope exact-claude --counts inputs/github_claude_size_counts.json --coverage reference_results/size_coverage_bias.json --output results/claude_size_percentile_figure.pdf --preview-output results/claude_size_percentile_figure.png
 ```
 
 Recreate the machine-readable token and context-window calculation:
