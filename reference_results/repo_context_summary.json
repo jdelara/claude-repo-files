@@ -1,0 +1,2348 @@
+{
+  "coverage": {
+    "analysis_version": "repo_context_analysis_v2",
+    "repositories_collected": {
+      "n": 10016,
+      "of": 10016,
+      "pct": 100.0
+    },
+    "interim": false,
+    "curated_repositories": 8794,
+    "curated_repos_with_files_over_the_download_cap": 1
+  },
+  "funnel": {
+    "repositories": [
+      {
+        "step": "collected",
+        "repos": 10016,
+        "claude_md_files": 27686
+      },
+      {
+        "step": "available with a July commit",
+        "repos": 9797,
+        "claude_md_files": 27686
+      },
+      {
+        "step": "not a fork",
+        "repos": 9795,
+        "claude_md_files": 27675
+      },
+      {
+        "step": "not archived (current status)",
+        "repos": 9666,
+        "claude_md_files": 27348
+      },
+      {
+        "step": "not a template repository",
+        "repos": 9539,
+        "claude_md_files": 27081
+      },
+      {
+        "step": "complete tree",
+        "repos": 9498,
+        "claude_md_files": 26501
+      },
+      {
+        "step": "mined for a CLAUDE.md, not for a similarly named file",
+        "repos": 9123,
+        "claude_md_files": 26159
+      },
+      {
+        "step": "CLAUDE.md (any case) in the July tree",
+        "repos": 9077,
+        "claude_md_files": 26159
+      },
+      {
+        "step": "exact name CLAUDE.md",
+        "repos": 8908,
+        "claude_md_files": 25806
+      },
+      {
+        "step": "at least one CLAUDE.md for the project",
+        "repos": 8794,
+        "claude_md_files": 25072
+      }
+    ],
+    "files": [
+      {
+        "step": "CLAUDE.md files (any case)",
+        "files": 25072,
+        "repos": 8794
+      },
+      {
+        "step": "exact name CLAUDE.md",
+        "files": 24266,
+        "repos": 8794
+      },
+      {
+        "step": "not under template, example, test-data, vendor or skill directories",
+        "files": 22554,
+        "repos": 8794
+      },
+      {
+        "step": "not a symbolic link",
+        "files": 20860,
+        "repos": 8528
+      },
+      {
+        "step": "content available",
+        "files": 20554,
+        "repos": 8527
+      },
+      {
+        "step": "neither a pointer nor empty",
+        "files": 17508,
+        "repos": 7338
+      },
+      {
+        "step": "distinct content",
+        "files": 16573,
+        "repos": 7262
+      }
+    ],
+    "content_classes": {
+      "substantive_repeated_document": 15927,
+      "pointer_shim": 2974,
+      "short_ambiguous": 805,
+      "generated_context": 775,
+      "empty_placeholder": 72,
+      "template_scaffold": 1
+    },
+    "corpus_files_matching_july_commit": {
+      "n": 12258,
+      "of": 12921,
+      "pct": 94.87
+    },
+    "repos_fully_matching": {
+      "n": 9128,
+      "of": 9405,
+      "pct": 97.05
+    },
+    "mined_files_with_similar_names": {
+      "n": 161,
+      "of": 13082,
+      "pct": 1.23
+    }
+  },
+  "sizes": {
+    "regular_project_files": {
+      "words": {
+        "n": 20554,
+        "mean": 775.14,
+        "p10": 7,
+        "p25": 75,
+        "p50": 313,
+        "p75": 816,
+        "p90": 1765,
+        "p95": 2882,
+        "p99": 7214,
+        "max": 54664
+      },
+      "lines": {
+        "n": 20554,
+        "mean": 115.42,
+        "p10": 3,
+        "p25": 13,
+        "p50": 51,
+        "p75": 128,
+        "p90": 289,
+        "p95": 428,
+        "p99": 945,
+        "max": 5631
+      }
+    },
+    "own_content_root": {
+      "words": {
+        "n": 6796,
+        "mean": 1190.18,
+        "p10": 86,
+        "p25": 204,
+        "p50": 518,
+        "p75": 1256,
+        "p90": 2549,
+        "p95": 4887,
+        "p99": 10441,
+        "max": 54664
+      },
+      "lines": {
+        "n": 6796,
+        "mean": 161.95,
+        "p10": 14,
+        "p25": 36,
+        "p50": 86,
+        "p75": 186,
+        "p90": 364,
+        "p95": 558,
+        "p99": 1206,
+        "max": 5631
+      }
+    },
+    "own_content_nested": {
+      "words": {
+        "n": 10712,
+        "mean": 728.92,
+        "p10": 52,
+        "p25": 158,
+        "p50": 358,
+        "p75": 833,
+        "p90": 1726,
+        "p95": 2656,
+        "p99": 5570,
+        "max": 21792
+      },
+      "lines": {
+        "n": 10712,
+        "mean": 117.89,
+        "p10": 11,
+        "p25": 27,
+        "p50": 57,
+        "p75": 130,
+        "p90": 293,
+        "p95": 422,
+        "p99": 862,
+        "max": 4312
+      }
+    },
+    "curated_distinct": {
+      "words": {
+        "n": 16573,
+        "mean": 935.53,
+        "p10": 76,
+        "p25": 179,
+        "p50": 436,
+        "p75": 1019,
+        "p90": 2020,
+        "p95": 3265,
+        "p99": 7993,
+        "max": 54664
+      },
+      "lines": {
+        "n": 16573,
+        "mean": 137.83,
+        "p10": 13,
+        "p25": 31,
+        "p50": 69,
+        "p75": 156,
+        "p90": 323,
+        "p95": 473,
+        "p99": 1017,
+        "max": 5631
+      }
+    },
+    "curated_over_200_lines": {
+      "n": 3234,
+      "of": 16573,
+      "pct": 19.51
+    }
+  },
+  "multi_file": {
+    "repos_with_several": {
+      "corpus": {
+        "n": 851,
+        "of": 8794,
+        "pct": 9.68
+      },
+      "tree_any_case": {
+        "n": 2152,
+        "of": 8794,
+        "pct": 24.47
+      },
+      "tree_project": {
+        "n": 1878,
+        "of": 8794,
+        "pct": 21.36
+      },
+      "tree_project_without_symlinks": {
+        "n": 1709,
+        "of": 8794,
+        "pct": 19.43
+      }
+    },
+    "files_per_repo": {
+      "corpus": {
+        "n": 8794,
+        "mean": 1.32,
+        "p10": 1,
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p90": 1,
+        "p95": 2,
+        "p99": 7,
+        "max": 94
+      },
+      "tree_any_case": {
+        "n": 8794,
+        "mean": 2.85,
+        "p10": 1,
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p90": 5,
+        "p95": 10,
+        "p99": 33,
+        "max": 503
+      },
+      "tree_project": {
+        "n": 8794,
+        "mean": 2.56,
+        "p10": 1,
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p90": 4,
+        "p95": 9,
+        "p99": 29,
+        "max": 503
+      },
+      "tree_project_without_symlinks": {
+        "n": 8794,
+        "mean": 2.37,
+        "p10": 1,
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p90": 3,
+        "p95": 8,
+        "p99": 25,
+        "max": 503
+      }
+    },
+    "bins_tree_project": {
+      "1": {
+        "n": 6916,
+        "of": 8794,
+        "pct": 78.64
+      },
+      "2": {
+        "n": 663,
+        "of": 8794,
+        "pct": 7.54
+      },
+      "3-5": {
+        "n": 533,
+        "of": 8794,
+        "pct": 6.06
+      },
+      "6-10": {
+        "n": 326,
+        "of": 8794,
+        "pct": 3.71
+      },
+      ">10": {
+        "n": 356,
+        "of": 8794,
+        "pct": 4.05
+      }
+    },
+    "files_not_in_corpus": {
+      "nested_regular": 11101,
+      "nested_symlink": 1127,
+      "root_regular": 1063,
+      "root_symlink": 171
+    },
+    "case_variants": {
+      "CLAUDE.md": 24266,
+      "claude.md": 783,
+      "Claude.md": 12,
+      "CLAUDE.MD": 11
+    }
+  },
+  "imports": {
+    "candidates": 5714,
+    "outcomes": {
+      "file": {
+        "n": 3050,
+        "of": 5714,
+        "pct": 53.38
+      },
+      "not_an_import": {
+        "n": 2142,
+        "of": 5714,
+        "pct": 37.49
+      },
+      "missing_file": {
+        "n": 303,
+        "of": 5714,
+        "pct": 5.3
+      },
+      "outside_repository": {
+        "n": 200,
+        "of": 5714,
+        "pct": 3.5
+      },
+      "directory": {
+        "n": 19,
+        "of": 5714,
+        "pct": 0.33
+      }
+    },
+    "repos_with_any_candidate": {
+      "n": 1717,
+      "of": 8794,
+      "pct": 19.52
+    },
+    "repos_by_outcome": {
+      "directory": {
+        "n": 12,
+        "of": 8794,
+        "pct": 0.14
+      },
+      "file": {
+        "n": 1072,
+        "of": 8794,
+        "pct": 12.19
+      },
+      "file: AGENTS.md": {
+        "n": 809,
+        "of": 8794,
+        "pct": 9.2
+      },
+      "file: other Markdown": {
+        "n": 297,
+        "of": 8794,
+        "pct": 3.38
+      },
+      "file: other file": {
+        "n": 30,
+        "of": 8794,
+        "pct": 0.34
+      },
+      "missing_file": {
+        "n": 130,
+        "of": 8794,
+        "pct": 1.48
+      },
+      "not_an_import": {
+        "n": 614,
+        "of": 8794,
+        "pct": 6.98
+      },
+      "outside_repository": {
+        "n": 42,
+        "of": 8794,
+        "pct": 0.48
+      }
+    },
+    "imported_kinds": {
+      "AGENTS.md": 2181,
+      "other Markdown": 800,
+      "other file": 69
+    },
+    "lexical_rule_vs_tree": {
+      "not_path_like/absent": 2142,
+      "not_path_like/exists": 25,
+      "path_like/absent": 503,
+      "path_like/exists": 3044
+    },
+    "examples_not_an_import": [
+      [
+        "app.cell",
+        34
+      ],
+      [
+        "mention",
+        27
+      ],
+      [
+        "mmashwani",
+        27
+      ],
+      [
+        "deprecated",
+        25
+      ],
+      [
+        "dev",
+        17
+      ],
+      [
+        "dnd-kit",
+        15
+      ],
+      [
+        "modelcontextprotocol/sdk",
+        14
+      ],
+      [
+        "claude",
+        14
+      ],
+      [
+        "cb.tasks_config",
+        14
+      ],
+      [
+        "cb.setup_task",
+        14
+      ],
+      [
+        "cb.solve_task",
+        14
+      ],
+      [
+        "cb.evaluate_task",
+        14
+      ],
+      [
+        "theme",
+        13
+      ],
+      [
+        "cloudbase/js-sdk",
+        13
+      ],
+      [
+        "cloudbase/node-sdk",
+        13
+      ],
+      [
+        "pytest.mark.asyncio",
+        12
+      ],
+      [
+        "import",
+        12
+      ],
+      [
+        "rknighton",
+        12
+      ],
+      [
+        "human",
+        12
+      ],
+      [
+        "xyflow/react",
+        10
+      ],
+      [
+        "testing-library/react",
+        10
+      ],
+      [
+        "anthropic-ai/claude-agent-sdk",
+        10
+      ],
+      [
+        "qa",
+        10
+      ],
+      [
+        "BotFather",
+        9
+      ],
+      [
+        "-mention",
+        9
+      ]
+    ],
+    "examples_missing": [
+      [
+        "AGENTS.md",
+        22
+      ],
+      [
+        "databricks/appkit/CLAUDE.md",
+        16
+      ],
+      [
+        "databricks/appkit-ui/CLAUDE.md",
+        16
+      ],
+      [
+        "CLAUDE.local.md",
+        12
+      ],
+      [
+        "RTK.md",
+        11
+      ],
+      [
+        "user-research-synthesis.md",
+        5
+      ],
+      [
+        "solana/web3.js",
+        4
+      ],
+      [
+        "AGENTS.local.md",
+        4
+      ],
+      [
+        "templates/leadership-update-template.md",
+        4
+      ],
+      [
+        ".agent-os/product/roadmap.md",
+        4
+      ],
+      [
+        ".claude/CLAUDE.local.md",
+        3
+      ],
+      [
+        "CLAUDE_PERSONAL.md",
+        3
+      ],
+      [
+        "docs/storage-billing.md",
+        3
+      ],
+      [
+        "docs/egress-billing.md",
+        3
+      ],
+      [
+        "billing/test/CLAUDE.md",
+        3
+      ],
+      [
+        "billing/test/lib/space-billing-queue.js",
+        3
+      ],
+      [
+        ".claude/CLAUDE.md",
+        2
+      ],
+      [
+        ".agent/CONTEXT.md",
+        2
+      ],
+      [
+        "Agents.md",
+        2
+      ],
+      [
+        "docs/account-patterns.md",
+        2
+      ],
+      [
+        "packages/common/src/authorization/space/spaceAccessResolver.test.ts",
+        2
+      ],
+      [
+        "packages/common/src/utils/projectMemberRole.ts",
+        2
+      ],
+      [
+        "./AGENTS.md",
+        2
+      ],
+      [
+        ".github/workflows/ci.yml",
+        2
+      ],
+      [
+        "billing/test/lib/api.ts",
+        2
+      ]
+    ]
+  },
+  "interop": {
+    "repos_with_agents_md": {
+      "n": 3607,
+      "of": 8794,
+      "pct": 41.02
+    },
+    "repos_with_root_pair": {
+      "n": 3165,
+      "of": 8794,
+      "pct": 35.99
+    },
+    "root_pair_relation": {
+      "unconnected": {
+        "n": 695,
+        "of": 3165,
+        "pct": 21.96
+      },
+      "import": {
+        "n": 683,
+        "of": 3165,
+        "pct": 21.58
+      },
+      "prose_pointer_in_claude_md": {
+        "n": 490,
+        "of": 3165,
+        "pct": 15.48
+      },
+      "symlink": {
+        "n": 454,
+        "of": 3165,
+        "pct": 14.34
+      },
+      "mention_in_claude_md": {
+        "n": 451,
+        "of": 3165,
+        "pct": 14.25
+      },
+      "mention_in_agents_md": {
+        "n": 188,
+        "of": 3165,
+        "pct": 5.94
+      },
+      "identical_copy": {
+        "n": 145,
+        "of": 3165,
+        "pct": 4.58
+      },
+      "prose_pointer_in_agents_md": {
+        "n": 49,
+        "of": 3165,
+        "pct": 1.55
+      },
+      "unknown": {
+        "n": 10,
+        "of": 3165,
+        "pct": 0.32
+      }
+    },
+    "all_directory_pair_relation": {
+      "import": {
+        "n": 2132,
+        "of": 7627,
+        "pct": 27.95
+      },
+      "symlink": {
+        "n": 2036,
+        "of": 7627,
+        "pct": 26.69
+      },
+      "unconnected": {
+        "n": 989,
+        "of": 7627,
+        "pct": 12.97
+      },
+      "prose_pointer_in_claude_md": {
+        "n": 645,
+        "of": 7627,
+        "pct": 8.46
+      },
+      "mention_in_claude_md": {
+        "n": 562,
+        "of": 7627,
+        "pct": 7.37
+      },
+      "identical_copy": {
+        "n": 559,
+        "of": 7627,
+        "pct": 7.33
+      },
+      "unknown": {
+        "n": 317,
+        "of": 7627,
+        "pct": 4.16
+      },
+      "mention_in_agents_md": {
+        "n": 269,
+        "of": 7627,
+        "pct": 3.53
+      },
+      "prose_pointer_in_agents_md": {
+        "n": 118,
+        "of": 7627,
+        "pct": 1.55
+      }
+    },
+    "unconnected_root_pairs": {
+      "overlap": {
+        "different (<10%)": {
+          "n": 347,
+          "of": 695,
+          "pct": 49.93
+        },
+        "mostly_duplicated (>=50% of lines)": {
+          "n": 250,
+          "of": 695,
+          "pct": 35.97
+        },
+        "partly_duplicated (10-50%)": {
+          "n": 98,
+          "of": 695,
+          "pct": 14.1
+        }
+      },
+      "line_jaccard": {
+        "n": 695,
+        "mean": 0.25,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.026,
+        "p75": 0.5,
+        "p90": 0.876,
+        "p95": 0.947,
+        "p99": 0.98,
+        "max": 0.992
+      },
+      "line_containment": {
+        "n": 695,
+        "mean": 0.35,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.1,
+        "p75": 0.857,
+        "p90": 0.976,
+        "p95": 0.992,
+        "p99": 1.0,
+        "max": 1.0
+      }
+    },
+    "other_agents": {
+      "any_besides_agents_md": {
+        "n": 1443,
+        "of": 8794,
+        "pct": 16.41
+      },
+      "copilot": {
+        "n": 679,
+        "of": 8794,
+        "pct": 7.72
+      },
+      "cursor": {
+        "n": 573,
+        "of": 8794,
+        "pct": 6.52
+      },
+      "gemini_md": {
+        "n": 433,
+        "of": 8794,
+        "pct": 4.92
+      },
+      "windsurf": {
+        "n": 73,
+        "of": 8794,
+        "pct": 0.83
+      },
+      "cline": {
+        "n": 49,
+        "of": 8794,
+        "pct": 0.56
+      },
+      "aider": {
+        "n": 31,
+        "of": 8794,
+        "pct": 0.35
+      },
+      "kiro": {
+        "n": 29,
+        "of": 8794,
+        "pct": 0.33
+      },
+      "roo": {
+        "n": 18,
+        "of": 8794,
+        "pct": 0.2
+      },
+      "continue": {
+        "n": 3,
+        "of": 8794,
+        "pct": 0.03
+      },
+      "replit": {
+        "n": 2,
+        "of": 8794,
+        "pct": 0.02
+      }
+    }
+  },
+  "copies": {
+    "root_pairs": {
+      "not_copies": {
+        "n": 1481,
+        "of": 3050,
+        "pct": 48.56
+      },
+      "single_source": {
+        "n": 1108,
+        "of": 3050,
+        "pct": 36.33
+      },
+      "diverged": {
+        "n": 246,
+        "of": 3050,
+        "pct": 8.07
+      },
+      "equivalent": {
+        "n": 215,
+        "of": 3050,
+        "pct": 7.05
+      }
+    },
+    "diverged_among_copies": {
+      "n": 246,
+      "of": 461,
+      "pct": 53.36
+    },
+    "state_at_head_with_new_commits": {
+      "equivalent": {
+        "equivalent": {
+          "n": 100,
+          "of": 172,
+          "pct": 58.14
+        },
+        "a_file_was_removed": {
+          "n": 23,
+          "of": 172,
+          "pct": 13.37
+        },
+        "diverged": {
+          "n": 22,
+          "of": 172,
+          "pct": 12.79
+        },
+        "single_source": {
+          "n": 20,
+          "of": 172,
+          "pct": 11.63
+        },
+        "not_copies": {
+          "n": 7,
+          "of": 172,
+          "pct": 4.07
+        }
+      },
+      "diverged": {
+        "diverged": {
+          "n": 130,
+          "of": 209,
+          "pct": 62.2
+        },
+        "not_copies": {
+          "n": 29,
+          "of": 209,
+          "pct": 13.88
+        },
+        "single_source": {
+          "n": 24,
+          "of": 209,
+          "pct": 11.48
+        },
+        "a_file_was_removed": {
+          "n": 21,
+          "of": 209,
+          "pct": 10.05
+        },
+        "equivalent": {
+          "n": 5,
+          "of": 209,
+          "pct": 2.39
+        }
+      }
+    },
+    "files_edited_since_july": {
+      "equivalent": {
+        "neither": {
+          "n": 75,
+          "of": 143,
+          "pct": 52.45
+        },
+        "both": {
+          "n": 59,
+          "of": 143,
+          "pct": 41.26
+        },
+        "only_agents_md": {
+          "n": 5,
+          "of": 143,
+          "pct": 3.5
+        },
+        "only_claude_md": {
+          "n": 4,
+          "of": 143,
+          "pct": 2.8
+        }
+      },
+      "diverged": {
+        "both": {
+          "n": 113,
+          "of": 184,
+          "pct": 61.41
+        },
+        "neither": {
+          "n": 44,
+          "of": 184,
+          "pct": 23.91
+        },
+        "only_agents_md": {
+          "n": 19,
+          "of": 184,
+          "pct": 10.33
+        },
+        "only_claude_md": {
+          "n": 8,
+          "of": 184,
+          "pct": 4.35
+        }
+      }
+    }
+  },
+  "effective": {
+    "repos_measured": 8209,
+    "repos_without_readable_root_file": 585,
+    "words": {
+      "root": {
+        "n": 8209,
+        "mean": 1038.45,
+        "p10": 14,
+        "p25": 106,
+        "p50": 424,
+        "p75": 1096,
+        "p90": 2164,
+        "p95": 4398,
+        "p99": 9703,
+        "max": 54664
+      },
+      "with_imports": {
+        "n": 8209,
+        "mean": 1242.58,
+        "p10": 45,
+        "p25": 197,
+        "p50": 542,
+        "p75": 1333,
+        "p90": 2811,
+        "p95": 4910,
+        "p99": 10443,
+        "max": 54664
+      },
+      "launch": {
+        "n": 8209,
+        "mean": 1311.15,
+        "p10": 46,
+        "p25": 201,
+        "p50": 554,
+        "p75": 1372,
+        "p90": 2995,
+        "p95": 5169,
+        "p99": 11317,
+        "max": 54664
+      },
+      "longest_chain": {
+        "n": 8209,
+        "mean": 1624.45,
+        "p10": 51,
+        "p25": 219,
+        "p50": 623,
+        "p75": 1644,
+        "p90": 4139,
+        "p95": 6530,
+        "p99": 13977,
+        "max": 54664
+      }
+    },
+    "repos_where_launch_set_exceeds_root_file": {
+      "n": 1099,
+      "of": 8209,
+      "pct": 13.39
+    },
+    "launch_to_root_ratio_when_larger": {
+      "n": 1099,
+      "mean": 297.2,
+      "p10": 1.99,
+      "p25": 6.59,
+      "p50": 32.11,
+      "p75": 180.0,
+      "p90": 772.0,
+      "p95": 1617.0,
+      "p99": 4430.0,
+      "max": 10179.0
+    },
+    "repos_with_unscoped_rules": {
+      "n": 219,
+      "of": 8209,
+      "pct": 2.67
+    },
+    "repos_with_imported_files": {
+      "n": 938,
+      "of": 8209,
+      "pct": 11.43
+    },
+    "repos_with_unreadable_parts": {
+      "n": 2,
+      "of": 8209,
+      "pct": 0.02
+    }
+  },
+  "claude_dir": {
+    "repos_with_any": {
+      "n": 2715,
+      "of": 8794,
+      "pct": 30.87
+    },
+    "repos": {
+      "agents": {
+        "n": 595,
+        "of": 8794,
+        "pct": 6.77
+      },
+      "commands": {
+        "n": 784,
+        "of": 8794,
+        "pct": 8.92
+      },
+      "hooks": {
+        "n": 584,
+        "of": 8794,
+        "pct": 6.64
+      },
+      "permission_rules": {
+        "n": 901,
+        "of": 8794,
+        "pct": 10.25
+      },
+      "rules": {
+        "n": 310,
+        "of": 8794,
+        "pct": 3.53
+      },
+      "settings.json": {
+        "n": 1162,
+        "of": 8794,
+        "pct": 13.21
+      },
+      "settings.local.json": {
+        "n": 362,
+        "of": 8794,
+        "pct": 4.12
+      },
+      "skills": {
+        "n": 1380,
+        "of": 8794,
+        "pct": 15.69
+      }
+    },
+    "items_when_present": {
+      "agents": {
+        "n": 595,
+        "mean": 7.94,
+        "p10": 1,
+        "p25": 2,
+        "p50": 3,
+        "p75": 7,
+        "p90": 15,
+        "p95": 25,
+        "p99": 117,
+        "max": 187
+      },
+      "commands": {
+        "n": 784,
+        "mean": 8.84,
+        "p10": 1,
+        "p25": 1,
+        "p50": 3,
+        "p75": 9,
+        "p90": 16,
+        "p95": 28,
+        "p99": 117,
+        "max": 348
+      },
+      "rules": {
+        "n": 310,
+        "mean": 6.52,
+        "p10": 1,
+        "p25": 2,
+        "p50": 4,
+        "p75": 8,
+        "p90": 13,
+        "p95": 18,
+        "p99": 31,
+        "max": 74
+      },
+      "skills": {
+        "n": 1380,
+        "mean": 7.86,
+        "p10": 1,
+        "p25": 1,
+        "p50": 3,
+        "p75": 8,
+        "p90": 16,
+        "p95": 26,
+        "p99": 73,
+        "max": 487
+      }
+    }
+  },
+  "changes": {
+    "repos_in_both": 8770,
+    "repos_with_new_commits": {
+      "n": 6443,
+      "of": 8770,
+      "pct": 73.47
+    },
+    "among_repos_with_new_commits": {
+      "all_claude_md_removed": {
+        "n": 575,
+        "of": 6443,
+        "pct": 8.92
+      },
+      "removed_but_agents_md_present": {
+        "n": 446,
+        "of": 6443,
+        "pct": 6.92
+      },
+      "agents_md_july": {
+        "n": 2985,
+        "of": 6443,
+        "pct": 46.33
+      },
+      "agents_md_head": {
+        "n": 3578,
+        "of": 6443,
+        "pct": 55.53
+      },
+      "agents_md_added": {
+        "n": 649,
+        "of": 6443,
+        "pct": 10.07
+      },
+      "agents_md_removed": {
+        "n": 56,
+        "of": 6443,
+        "pct": 0.87
+      },
+      "several_files_july": {
+        "n": 1455,
+        "of": 6443,
+        "pct": 22.58
+      },
+      "several_files_head": {
+        "n": 1369,
+        "of": 6443,
+        "pct": 21.25
+      }
+    },
+    "root_file_modified": {
+      "n": 2760,
+      "of": 5027,
+      "pct": 54.9
+    },
+    "modified_root_files": {
+      "grew": {
+        "n": 1866,
+        "of": 2353,
+        "pct": 79.3
+      },
+      "word_change": {
+        "n": 2353,
+        "mean": 902.99,
+        "p10": -167,
+        "p25": 10,
+        "p50": 134,
+        "p75": 654,
+        "p90": 2436,
+        "p95": 4871,
+        "p99": 23492,
+        "max": 86898
+      },
+      "size_ratio": {
+        "n": 2353,
+        "mean": 5.81,
+        "p10": 0.74,
+        "p25": 1.014,
+        "p50": 1.192,
+        "p75": 1.77,
+        "p90": 3.078,
+        "p95": 5.007,
+        "p99": 18.678,
+        "max": 8466.0
+      }
+    },
+    "root_state_transitions": {
+      "own_content -> own_content": {
+        "n": 4023,
+        "of": 6443,
+        "pct": 62.44
+      },
+      "pointer -> pointer": {
+        "n": 868,
+        "of": 6443,
+        "pct": 13.47
+      },
+      "own_content -> absent": {
+        "n": 411,
+        "of": 6443,
+        "pct": 6.38
+      },
+      "absent -> absent": {
+        "n": 348,
+        "of": 6443,
+        "pct": 5.4
+      },
+      "own_content -> pointer": {
+        "n": 271,
+        "of": 6443,
+        "pct": 4.21
+      },
+      "symlink -> symlink": {
+        "n": 190,
+        "of": 6443,
+        "pct": 2.95
+      },
+      "pointer -> absent": {
+        "n": 108,
+        "of": 6443,
+        "pct": 1.68
+      },
+      "own_content -> symlink": {
+        "n": 68,
+        "of": 6443,
+        "pct": 1.06
+      },
+      "symlink -> absent": {
+        "n": 43,
+        "of": 6443,
+        "pct": 0.67
+      },
+      "pointer -> own_content": {
+        "n": 42,
+        "of": 6443,
+        "pct": 0.65
+      },
+      "absent -> own_content": {
+        "n": 22,
+        "of": 6443,
+        "pct": 0.34
+      },
+      "pointer -> symlink": {
+        "n": 18,
+        "of": 6443,
+        "pct": 0.28
+      },
+      "absent -> pointer": {
+        "n": 14,
+        "of": 6443,
+        "pct": 0.22
+      },
+      "symlink -> pointer": {
+        "n": 6,
+        "of": 6443,
+        "pct": 0.09
+      },
+      "symlink -> own_content": {
+        "n": 3,
+        "of": 6443,
+        "pct": 0.05
+      },
+      "absent -> symlink": {
+        "n": 3,
+        "of": 6443,
+        "pct": 0.05
+      },
+      "empty -> own_content": {
+        "n": 2,
+        "of": 6443,
+        "pct": 0.03
+      },
+      "pointer -> empty": {
+        "n": 2,
+        "of": 6443,
+        "pct": 0.03
+      },
+      "empty -> empty": {
+        "n": 1,
+        "of": 6443,
+        "pct": 0.02
+      }
+    }
+  },
+  "references": {
+    "july": {
+      "links_and_imports": {
+        "broken_references": {
+          "n": 909,
+          "of": 14465,
+          "pct": 6.28
+        },
+        "repos_with_a_broken_reference": {
+          "n": 293,
+          "of": 2447,
+          "pct": 11.97
+        }
+      },
+      "mentions": {
+        "broken_references": {
+          "n": 12393,
+          "of": 35056,
+          "pct": 35.35
+        },
+        "repos_with_a_broken_reference": {
+          "n": 2138,
+          "of": 4725,
+          "pct": 45.25
+        }
+      }
+    },
+    "head": {
+      "links_and_imports": {
+        "broken_references": {
+          "n": 1005,
+          "of": 20251,
+          "pct": 4.96
+        },
+        "repos_with_a_broken_reference": {
+          "n": 239,
+          "of": 2640,
+          "pct": 9.05
+        }
+      },
+      "mentions": {
+        "broken_references": {
+          "n": 11783,
+          "of": 35864,
+          "pct": 32.85
+        },
+        "repos_with_a_broken_reference": {
+          "n": 2046,
+          "of": 4446,
+          "pct": 46.02
+        }
+      }
+    },
+    "fate_of_july_references_in_repos_with_new_commits": {
+      "links_and_imports": {
+        "ok": {
+          "still_ok": {
+            "n": 8377,
+            "of": 11230,
+            "pct": 74.59
+          },
+          "source_removed": {
+            "n": 1471,
+            "of": 11230,
+            "pct": 13.1
+          },
+          "reference_dropped": {
+            "n": 1310,
+            "of": 11230,
+            "pct": 11.67
+          },
+          "now_broken": {
+            "n": 72,
+            "of": 11230,
+            "pct": 0.64
+          }
+        },
+        "broken": {
+          "still_broken": {
+            "n": 463,
+            "of": 696,
+            "pct": 66.52
+          },
+          "source_removed": {
+            "n": 124,
+            "of": 696,
+            "pct": 17.82
+          },
+          "reference_dropped": {
+            "n": 97,
+            "of": 696,
+            "pct": 13.94
+          },
+          "fixed": {
+            "n": 12,
+            "of": 696,
+            "pct": 1.72
+          }
+        }
+      },
+      "mentions": {
+        "ok": {
+          "still_ok": {
+            "n": 11491,
+            "of": 18125,
+            "pct": 63.4
+          },
+          "reference_dropped": {
+            "n": 4209,
+            "of": 18125,
+            "pct": 23.22
+          },
+          "source_removed": {
+            "n": 2365,
+            "of": 18125,
+            "pct": 13.05
+          },
+          "now_broken": {
+            "n": 60,
+            "of": 18125,
+            "pct": 0.33
+          }
+        },
+        "broken": {
+          "still_broken": {
+            "n": 5183,
+            "of": 8728,
+            "pct": 59.38
+          },
+          "reference_dropped": {
+            "n": 2196,
+            "of": 8728,
+            "pct": 25.16
+          },
+          "source_removed": {
+            "n": 1327,
+            "of": 8728,
+            "pct": 15.2
+          },
+          "fixed": {
+            "n": 22,
+            "of": 8728,
+            "pct": 0.25
+          }
+        }
+      }
+    },
+    "repos_with_a_newly_broken_reference": {
+      "links_and_imports": {
+        "n": 8,
+        "of": 2056,
+        "pct": 0.39
+      },
+      "mentions": {
+        "n": 42,
+        "of": 3629,
+        "pct": 1.16
+      }
+    },
+    "newly_broken_by_source_edit": {
+      "links_and_imports: source edited": 66,
+      "mentions: source edited": 49,
+      "mentions: source unchanged": 11,
+      "links_and_imports: source unchanged": 6
+    },
+    "examples_newly_broken": [
+      [
+        ".claude/CLAUDE.md",
+        2
+      ],
+      [
+        "CHANGELOG.md",
+        2
+      ],
+      [
+        "AGENTS.md",
+        2
+      ],
+      [
+        "EMAIL-TESTING.md",
+        2
+      ],
+      [
+        "../../docs/agent/README.md",
+        2
+      ],
+      [
+        "../../docs/agent/apis/front-end-apis.md",
+        2
+      ],
+      [
+        "../../docs/agent/apis/api-flow-maps.md",
+        2
+      ],
+      [
+        "../../docs/agent/coding-standards.md",
+        2
+      ],
+      [
+        "../../docs/agent/scope-and-principles.md",
+        2
+      ],
+      [
+        "../../docs/agent/workflow.md",
+        2
+      ],
+      [
+        "../../docs/agent/features/enrichment.md",
+        2
+      ],
+      [
+        "../../docs/agent/features/jd-match.md",
+        2
+      ],
+      [
+        "../../docs/agent/features/custom-sections.md",
+        2
+      ],
+      [
+        "../../docs/agent/features/i18n.md",
+        2
+      ],
+      [
+        "../../docs/agent/design/pdf-template-guide.md",
+        2
+      ],
+      [
+        "../../docs/agent/design/template-system.md",
+        2
+      ],
+      [
+        "../../docs/agent/testing-strategy.md",
+        2
+      ],
+      [
+        ".claude/skills/INDEX.md",
+        2
+      ],
+      [
+        "README-fall.md",
+        1
+      ],
+      [
+        "README_old.md",
+        1
+      ],
+      [
+        "openwiki/quickstart.md",
+        1
+      ],
+      [
+        ".claude/skills/pre-commit-check/SKILL.md",
+        1
+      ],
+      [
+        ".claude/skills/format-commit/SKILL.md",
+        1
+      ],
+      [
+        ".claude/skills/code-review/SKILL.md",
+        1
+      ],
+      [
+        "plugin-antigravity/overlays/skills/setup/SKILL.md",
+        1
+      ]
+    ]
+  },
+  "size_threshold": {
+    "all_files": {
+      "files": 10227,
+      "over_limit_july": {
+        "n": 2201,
+        "of": 10227,
+        "pct": 21.52
+      },
+      "over_limit_head": {
+        "n": 2169,
+        "of": 10227,
+        "pct": 21.21
+      },
+      "crossed_upwards": {
+        "n": 327,
+        "of": 8026,
+        "pct": 4.07
+      },
+      "returned_below": {
+        "n": 359,
+        "of": 2201,
+        "pct": 16.31
+      },
+      "returned_below_as_pointer_or_empty": {
+        "n": 93,
+        "of": 2201,
+        "pct": 4.23
+      }
+    },
+    "root_files": {
+      "files": 4310,
+      "over_limit_july": {
+        "n": 1098,
+        "of": 4310,
+        "pct": 25.48
+      },
+      "over_limit_head": {
+        "n": 1081,
+        "of": 4310,
+        "pct": 25.08
+      },
+      "crossed_upwards": {
+        "n": 165,
+        "of": 3212,
+        "pct": 5.14
+      },
+      "returned_below": {
+        "n": 182,
+        "of": 1098,
+        "pct": 16.58
+      },
+      "returned_below_as_pointer_or_empty": {
+        "n": 60,
+        "of": 1098,
+        "pct": 5.46
+      }
+    },
+    "edited_files": {
+      "files": 5605,
+      "over_limit_july": {
+        "n": 1490,
+        "of": 5605,
+        "pct": 26.58
+      },
+      "over_limit_head": {
+        "n": 1458,
+        "of": 5605,
+        "pct": 26.01
+      },
+      "crossed_upwards": {
+        "n": 327,
+        "of": 4115,
+        "pct": 7.95
+      },
+      "returned_below": {
+        "n": 359,
+        "of": 1490,
+        "pct": 24.09
+      },
+      "returned_below_as_pointer_or_empty": {
+        "n": 93,
+        "of": 1490,
+        "pct": 6.24
+      }
+    },
+    "files_new_at_head": {
+      "files": 2413,
+      "over_limit": {
+        "n": 205,
+        "of": 2413,
+        "pct": 8.5
+      }
+    }
+  },
+  "relocation": {
+    "root_files_with_own_content_in_repos_with_new_commits": 4773,
+    "shrank": {
+      "n": 996,
+      "of": 4773,
+      "pct": 20.87
+    },
+    "shrank_into": {
+      "own_content -> absent": {
+        "n": 411,
+        "of": 996,
+        "pct": 41.27
+      },
+      "own_content -> pointer": {
+        "n": 271,
+        "of": 996,
+        "pct": 27.21
+      },
+      "own_content -> own_content": {
+        "n": 246,
+        "of": 996,
+        "pct": 24.7
+      },
+      "own_content -> symlink": {
+        "n": 68,
+        "of": 996,
+        "pct": 6.83
+      }
+    },
+    "outcome": {
+      "deleted (<10%)": {
+        "n": 534,
+        "of": 933,
+        "pct": 57.23
+      },
+      "moved (>=50% of removed lines found)": {
+        "n": 289,
+        "of": 933,
+        "pct": 30.98
+      },
+      "partly moved (10-50%)": {
+        "n": 110,
+        "of": 933,
+        "pct": 11.79
+      },
+      "too_few_lines_to_trace": {
+        "n": 63,
+        "of": 996,
+        "pct": 6.33
+      }
+    },
+    "share_of_removed_lines_found": {
+      "n": 933,
+      "mean": 0.29,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p50": 0.029,
+      "p75": 0.671,
+      "p90": 0.933,
+      "p95": 0.987,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "main_destination_when_moved": {
+      "root AGENTS.md": {
+        "n": 240,
+        "of": 289,
+        "pct": 83.04
+      },
+      "other referenced file": {
+        "n": 31,
+        "of": 289,
+        "pct": 10.73
+      },
+      "nested CLAUDE.md": {
+        "n": 10,
+        "of": 289,
+        "pct": 3.46
+      },
+      "nested AGENTS.md": {
+        "n": 4,
+        "of": 289,
+        "pct": 1.38
+      },
+      ".claude/rules": {
+        "n": 3,
+        "of": 289,
+        "pct": 1.04
+      },
+      ".claude/skills": {
+        "n": 1,
+        "of": 289,
+        "pct": 0.35
+      }
+    },
+    "files_added": {
+      "when_root_shrank": {
+        "root AGENTS.md added": {
+          "n": 401,
+          "of": 996,
+          "pct": 40.26
+        },
+        ".claude/ rules, skills, agents or commands added": {
+          "n": 156,
+          "of": 996,
+          "pct": 15.66
+        },
+        "more nested CLAUDE.md files": {
+          "n": 84,
+          "of": 996,
+          "pct": 8.43
+        }
+      },
+      "otherwise": {
+        "root AGENTS.md added": {
+          "n": 189,
+          "of": 3777,
+          "pct": 5.0
+        },
+        ".claude/ rules, skills, agents or commands added": {
+          "n": 395,
+          "of": 3777,
+          "pct": 10.46
+        },
+        "more nested CLAUDE.md files": {
+          "n": 185,
+          "of": 3777,
+          "pct": 4.9
+        }
+      }
+    }
+  },
+  "relation_changes": {
+    "repos": 6443,
+    "july_to_head": {
+      "read": {
+        "read": {
+          "n": 941,
+          "of": 1106,
+          "pct": 85.08
+        },
+        "pointer": {
+          "n": 6,
+          "of": 1106,
+          "pct": 0.54
+        },
+        "ignored": {
+          "n": 8,
+          "of": 1106,
+          "pct": 0.72
+        },
+        "only_claude_md": {
+          "n": 3,
+          "of": 1106,
+          "pct": 0.27
+        },
+        "only_agents_md": {
+          "n": 131,
+          "of": 1106,
+          "pct": 11.84
+        },
+        "neither": {
+          "n": 17,
+          "of": 1106,
+          "pct": 1.54
+        }
+      },
+      "pointer": {
+        "read": {
+          "n": 87,
+          "of": 790,
+          "pct": 11.01
+        },
+        "pointer": {
+          "n": 619,
+          "of": 790,
+          "pct": 78.35
+        },
+        "ignored": {
+          "n": 7,
+          "of": 790,
+          "pct": 0.89
+        },
+        "only_claude_md": {
+          "n": 1,
+          "of": 790,
+          "pct": 0.13
+        },
+        "only_agents_md": {
+          "n": 71,
+          "of": 790,
+          "pct": 8.99
+        },
+        "neither": {
+          "n": 5,
+          "of": 790,
+          "pct": 0.63
+        }
+      },
+      "ignored": {
+        "read": {
+          "n": 79,
+          "of": 746,
+          "pct": 10.59
+        },
+        "pointer": {
+          "n": 73,
+          "of": 746,
+          "pct": 9.79
+        },
+        "ignored": {
+          "n": 527,
+          "of": 746,
+          "pct": 70.64
+        },
+        "only_claude_md": {
+          "n": 7,
+          "of": 746,
+          "pct": 0.94
+        },
+        "only_agents_md": {
+          "n": 47,
+          "of": 746,
+          "pct": 6.3
+        },
+        "neither": {
+          "n": 13,
+          "of": 746,
+          "pct": 1.74
+        }
+      },
+      "only_claude_md": {
+        "read": {
+          "n": 245,
+          "of": 3406,
+          "pct": 7.19
+        },
+        "pointer": {
+          "n": 65,
+          "of": 3406,
+          "pct": 1.91
+        },
+        "ignored": {
+          "n": 120,
+          "of": 3406,
+          "pct": 3.52
+        },
+        "only_claude_md": {
+          "n": 2700,
+          "of": 3406,
+          "pct": 79.27
+        },
+        "only_agents_md": {
+          "n": 183,
+          "of": 3406,
+          "pct": 5.37
+        },
+        "neither": {
+          "n": 93,
+          "of": 3406,
+          "pct": 2.73
+        }
+      },
+      "only_agents_md": {
+        "read": {
+          "n": 5,
+          "of": 72,
+          "pct": 6.94
+        },
+        "pointer": {
+          "n": 2,
+          "of": 72,
+          "pct": 2.78
+        },
+        "ignored": {
+          "n": 1,
+          "of": 72,
+          "pct": 1.39
+        },
+        "only_agents_md": {
+          "n": 64,
+          "of": 72,
+          "pct": 88.89
+        }
+      },
+      "neither": {
+        "read": {
+          "n": 16,
+          "of": 315,
+          "pct": 5.08
+        },
+        "pointer": {
+          "n": 4,
+          "of": 315,
+          "pct": 1.27
+        },
+        "ignored": {
+          "n": 2,
+          "of": 315,
+          "pct": 0.63
+        },
+        "only_claude_md": {
+          "n": 9,
+          "of": 315,
+          "pct": 2.86
+        },
+        "only_agents_md": {
+          "n": 15,
+          "of": 315,
+          "pct": 4.76
+        },
+        "neither": {
+          "n": 269,
+          "of": 315,
+          "pct": 85.4
+        }
+      },
+      "unknown": {
+        "read": {
+          "n": 1,
+          "of": 8,
+          "pct": 12.5
+        },
+        "only_agents_md": {
+          "n": 1,
+          "of": 8,
+          "pct": 12.5
+        },
+        "neither": {
+          "n": 1,
+          "of": 8,
+          "pct": 12.5
+        },
+        "unknown": {
+          "n": 5,
+          "of": 8,
+          "pct": 62.5
+        }
+      }
+    },
+    "july_groups": {
+      "read": {
+        "n": 1106,
+        "of": 6443,
+        "pct": 17.17
+      },
+      "pointer": {
+        "n": 790,
+        "of": 6443,
+        "pct": 12.26
+      },
+      "ignored": {
+        "n": 746,
+        "of": 6443,
+        "pct": 11.58
+      },
+      "only_claude_md": {
+        "n": 3406,
+        "of": 6443,
+        "pct": 52.86
+      },
+      "only_agents_md": {
+        "n": 72,
+        "of": 6443,
+        "pct": 1.12
+      },
+      "neither": {
+        "n": 315,
+        "of": 6443,
+        "pct": 4.89
+      },
+      "unknown": {
+        "n": 8,
+        "of": 6443,
+        "pct": 0.12
+      }
+    },
+    "head_groups": {
+      "read": {
+        "n": 1374,
+        "of": 6443,
+        "pct": 21.33
+      },
+      "pointer": {
+        "n": 769,
+        "of": 6443,
+        "pct": 11.94
+      },
+      "ignored": {
+        "n": 665,
+        "of": 6443,
+        "pct": 10.32
+      },
+      "only_claude_md": {
+        "n": 2720,
+        "of": 6443,
+        "pct": 42.22
+      },
+      "only_agents_md": {
+        "n": 512,
+        "of": 6443,
+        "pct": 7.95
+      },
+      "neither": {
+        "n": 398,
+        "of": 6443,
+        "pct": 6.18
+      },
+      "unknown": {
+        "n": 5,
+        "of": 6443,
+        "pct": 0.08
+      }
+    },
+    "most_common_changes": {
+      "only_claude_md -> only_agents_md": 183,
+      "only_claude_md -> import": 166,
+      "only_claude_md -> neither": 93,
+      "only_claude_md -> unconnected": 69,
+      "only_claude_md -> symlink": 69,
+      "import -> only_agents_md": 63,
+      "symlink -> only_agents_md": 53,
+      "only_claude_md -> mention_in_claude_md": 51,
+      "unconnected -> import": 44,
+      "prose_pointer_in_claude_md -> import": 43,
+      "only_claude_md -> mention_in_agents_md": 40,
+      "mention_in_claude_md -> only_agents_md": 38,
+      "unconnected -> mention_in_claude_md": 38,
+      "prose_pointer_in_claude_md -> only_agents_md": 33,
+      "unconnected -> only_agents_md": 27,
+      "mention_in_claude_md -> import": 25,
+      "mention_in_agents_md -> mention_in_claude_md": 18,
+      "identical_copy -> only_agents_md": 15,
+      "neither -> only_agents_md": 15,
+      "mention_in_agents_md -> import": 14
+    }
+  },
+  "removals": {
+    "repos_with_new_commits": 6443,
+    "removed_all_claude_md": {
+      "n": 575,
+      "of": 6443,
+      "pct": 8.92
+    },
+    "removal_rate_by_july_feature": {
+      "root_state": {
+        "own_content": {
+          "n": 388,
+          "of": 4773,
+          "pct": 8.13
+        },
+        "pointer": {
+          "n": 103,
+          "of": 1038,
+          "pct": 9.92
+        },
+        "absent": {
+          "n": 43,
+          "of": 387,
+          "pct": 11.11
+        },
+        "symlink": {
+          "n": 41,
+          "of": 242,
+          "pct": 16.94
+        },
+        "empty": {
+          "n": 0,
+          "of": 3,
+          "pct": 0.0
+        }
+      },
+      "agents_md_relation": {
+        "only_claude_md": {
+          "n": 259,
+          "of": 3406,
+          "pct": 7.6
+        },
+        "read": {
+          "n": 142,
+          "of": 1106,
+          "pct": 12.84
+        },
+        "pointer": {
+          "n": 71,
+          "of": 790,
+          "pct": 8.99
+        },
+        "ignored": {
+          "n": 58,
+          "of": 746,
+          "pct": 7.77
+        },
+        "neither": {
+          "n": 34,
+          "of": 315,
+          "pct": 10.79
+        },
+        "only_agents_md": {
+          "n": 9,
+          "of": 72,
+          "pct": 12.5
+        },
+        "unknown": {
+          "n": 2,
+          "of": 8,
+          "pct": 25.0
+        }
+      },
+      "several_claude_md": {
+        "False": {
+          "n": 438,
+          "of": 4988,
+          "pct": 8.78
+        },
+        "True": {
+          "n": 137,
+          "of": 1455,
+          "pct": 9.42
+        }
+      },
+      "claude_dir": {
+        "False": {
+          "n": 403,
+          "of": 4349,
+          "pct": 9.27
+        },
+        "True": {
+          "n": 172,
+          "of": 2094,
+          "pct": 8.21
+        }
+      },
+      "root_copied_in_other_repos": {
+        "False": {
+          "n": 542,
+          "of": 6142,
+          "pct": 8.82
+        },
+        "True": {
+          "n": 33,
+          "of": 301,
+          "pct": 10.96
+        }
+      },
+      "stars": {
+        "10-49": {
+          "n": 250,
+          "of": 3019,
+          "pct": 8.28
+        },
+        "50-499": {
+          "n": 194,
+          "of": 2160,
+          "pct": 8.98
+        },
+        ">=500": {
+          "n": 131,
+          "of": 1264,
+          "pct": 10.36
+        }
+      }
+    },
+    "root_words_july": {
+      "removed": {
+        "n": 530,
+        "mean": 987.66,
+        "p10": 9,
+        "p25": 69,
+        "p50": 387,
+        "p75": 1147,
+        "p90": 2456,
+        "p95": 4318,
+        "p99": 7964,
+        "max": 16449
+      },
+      "kept": {
+        "n": 5509,
+        "mean": 1142.71,
+        "p10": 11,
+        "p25": 89,
+        "p50": 438,
+        "p75": 1190,
+        "p90": 2521,
+        "p95": 4910,
+        "p99": 10623,
+        "max": 54664
+      }
+    },
+    "age_days_at_july_commit": {
+      "removed": {
+        "n": 575,
+        "mean": 1254.72,
+        "p10": 84,
+        "p25": 177,
+        "p50": 620,
+        "p75": 2013,
+        "p90": 3536,
+        "p95": 4133,
+        "p99": 5313,
+        "max": 6706
+      },
+      "kept": {
+        "n": 5868,
+        "mean": 1202.46,
+        "p10": 70,
+        "p25": 146,
+        "p50": 510,
+        "p75": 1992,
+        "p90": 3384,
+        "p95": 4176,
+        "p99": 5380,
+        "max": 6713
+      }
+    },
+    "after_removal": {
+      "AGENTS.md kept or added": {
+        "n": 446,
+        "of": 575,
+        "pct": 77.57
+      },
+      "no agent files": {
+        "n": 115,
+        "of": 575,
+        "pct": 20.0
+      },
+      "other agent files": {
+        "n": 10,
+        "of": 575,
+        "pct": 1.74
+      },
+      ".claude/ kept": {
+        "n": 4,
+        "of": 575,
+        "pct": 0.7
+      }
+    }
+  }
+}

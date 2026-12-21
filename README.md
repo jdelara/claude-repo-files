@@ -8,14 +8,24 @@ This repository contains the code and fixed inputs used for the paper:
 The package reproduces the reported dataset counts, repository description,
 file-size results and figure, Markdown section and list analysis, natural and
 fenced-language results, diagram counts, repository placement, references,
-imports, repeated content, and `AGENTS.md` compatibility analysis.
+imports, repeated content, and `AGENTS.md` compatibility analysis. It also
+reproduces the analyses of the curated subset of repositories with at least 10
+stars, collected at two snapshots (July and December 2026), and the correction
+for the files that GitHub's search did not return.
 
-The 1.20 GB SQLite database is distributed separately from [here](https://miso.es/claude-repo-files/mined.db). The
-analysis scripts open the database read-only and write their results under
-`results/`.
+Two SQLite databases are distributed separately:
+
+- `mined.db` (1.20 GB), the July 2026 corpus, from [here](https://miso.es/claude-repo-files/mined.db);
+- `repo_context.db` (2.20 GB, zipped 681 MB), the curated subset at two
+  snapshots, from [here](https://miso.es/claude-repo-files/repo_context.zip).
+
+The analysis scripts open the databases read-only and write their results
+under `results/`.
 
 The manuscript sources, the `article.md` research notebook, and the programs
-used to collect files from GitHub are deliberately not included.
+used to search GitHub for the July corpus are deliberately not included. The
+program that collected the curated-subset snapshots is included
+(`scripts/repo_context_snapshot.py`; see section P).
 
 ## Repository contents
 
@@ -27,7 +37,7 @@ used to collect files from GitHub are deliberately not included.
 | `inputs/` | Frozen GitHub counts and completed manual-review files. |
 | `figures/` | Static dataset-coverage figures shown below. |
 | `reference_results/` | Compact outputs from the paper run for comparison. |
-| `data/` | Location for the separately downloaded `mined.db`. |
+| `data/` | Location for the separately downloaded `mined.db` and `repo_context.db`. |
 | `models/` | Location for the separately downloaded language model. |
 | `results/` | Locally generated outputs; ignored by Git. |
 | `tests/` | Unit tests for the parsers and analysis programs. |
@@ -86,10 +96,12 @@ The reported run used:
 - SQLite 3.49.1 through Python's `sqlite3` module;
 - the package versions pinned in `requirements.txt`;
 - the additional packages in `requirements-language.txt` only for the prose-
-  language analysis.
+  language analysis;
+- the additional packages in `requirements-collection.txt` only for collecting
+  new snapshots and for the labelling workbooks.
 
-Allow at least 5 GB of free disk space if running every analysis. The database
-uses 1.20 GB, the language model uses 131 MB, the resumable language cache can
+Allow at least 8 GB of free disk space if running every analysis. The
+databases use 1.20 GB and 2.20 GB, the language model uses 131 MB, the resumable language cache can
 grow substantially, and the complete reference/import CSV files occupy
 hundreds of megabytes.
 
@@ -128,18 +140,23 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 2. Download the frozen database
+### 2. Download the frozen databases
 
-Download the database described in `data/README.md` and save it as:
+Download the databases described in `data/README.md` and save them as:
 
 ```text
 data/mined.db
+data/repo_context.db
 ```
 
-### 3. Verify the database
+`repo_context.db` is distributed inside `repo_context.zip`; extract it into
+`data/`. It is needed only for sections K and L.
+
+### 3. Verify the databases
 
 ```console
 python scripts/verify_replication_data.py --db data/mined.db
+python scripts/verify_repo_context_data.py --db data/repo_context.db
 ```
 
 The check should finish with:
@@ -161,7 +178,8 @@ It checks the expected size and SHA-256 digest:
 python -m unittest discover -s tests -v
 ```
 
-The tests use small temporary databases; they do not require `data/mined.db`.
+The tests use small temporary databases; they do not require the downloaded
+databases.
 
 ## Reproduce the paper analyses
 
@@ -397,18 +415,124 @@ Expected values include 6,653 exact `CLAUDE.md` files that import an
 lexical measurements of residual text and explicit Claude-labelled sections;
 they are not manual semantic labels.
 
+### K. Files missing from the corpus, by size
+
+GitHub's code search returns at most 1,000 results per query, so the corpus
+misses many files, especially between 5 and 50 KB. This program estimates the
+coverage of each size band in two ways, from GitHub's reported counts
+(`inputs/github_claude_size_counts.json`) and from the complete trees of the
+curated subset, and recomputes the size statistics weighting each file by the
+inverse of the coverage of its band:
+
+```console
+python scripts/size_coverage_bias.py --db data/mined.db --context-db data/repo_context.db --counts inputs/github_claude_size_counts.json --output results/size_coverage_bias.json
+```
+
+Expected values: the median is 57 lines as collected, 86 weighted by tree
+coverage and 136 weighted by GitHub counts; files of at least 200 lines are
+17.46%, 21.06% and 39.55%.
+
+### L. Curated subset at two snapshots
+
+The curated subset is the repositories of `mined.db` with at least 10 stars
+that are not forks, archived or templates. Each was collected at the commit
+that was current when its files were mined (`july`) and at its latest commit
+between 16 and 18 December 2026 (`head`).
+
+```console
+python scripts/repo_context_analysis.py --db data/repo_context.db --out-dir results/repo_context
+```
+
+The program writes `summary.json`, a readable `summary.md`, and
+`repositories.csv` (one row per curated repository). The summary covers the
+curation funnel, file counts in the complete trees compared with the corpus,
+`@path` imports checked against the tree, the relation between `CLAUDE.md` and
+`AGENTS.md`, what Claude Code loads at launch, the contents of `.claude/`, and
+the changes between the snapshots. The module docstring defines each measure.
+
+Expected values: 8,794 curated repositories; 21.36% of them have several
+project `CLAUDE.md` files in the tree, against 9.68% in the corpus; 3,165 have
+both a root `CLAUDE.md` and a root `AGENTS.md`, and in 21.96% of these neither
+file refers to the other.
+
+The figure on the relation between the root `CLAUDE.md` and `AGENTS.md` is
+drawn from the summary:
+
+```console
+python scripts/agents_relation_figure.py --summary results/repo_context/summary.json --output results/agents_relation.pdf
+```
+
+### M. Risky instructions and their copies
+
+```console
+python scripts/risky_copied_instructions.py --db data/mined.db --out-dir results
+```
+
+Counts files that permit or prohibit skipping permission checks, acting
+without confirmation, and similar directives, and how often their contents are
+copied across repositories. The CSV lists every matching line for inspection.
+
+### N. Sensitivity of duplicate detection to normalisation
+
+```console
+python scripts/duplicate_normalization_sensitivity.py --db data/mined.db --output results/duplicate_normalization_sensitivity.json
+```
+
+Repeats the duplicate counts of sections H and I when files are compared
+exactly, ignoring line endings, and ignoring whitespace.
+
+### O. Independent labelling of duplicate classes
+
+`scripts/duplicate_labelling.py sample` draws a stratified sample of
+duplicated files, excluding those used to develop the classification rules
+(`inputs/claude_repeated_content_audit_labels.csv`), and writes one workbook
+per rater plus a key file. `score` reads the completed workbooks and reports
+agreement between the raters (Cohen's kappa) and the precision of the
+automatic classes.
+
+```console
+python scripts/duplicate_labelling.py sample --reviewers rater1 rater2 --db data/mined.db --out-dir results/duplicate_labelling
+python scripts/duplicate_labelling.py score --reviewers rater1 rater2 --out-dir results/duplicate_labelling
+```
+
+### P. Collecting the snapshots
+
+`scripts/repo_context_snapshot.py` collected `repo_context.db` from the GitHub
+API. It needs a GitHub token in the environment variable `GITHUB_TOKEN` or in
+a `.env` file (or `--gh-auth` to use the GitHub CLI login), and the packages in
+`requirements-collection.txt`. With one token, a full run takes more than a
+day; it can be stopped and resumed. Running it again collects the current state of the
+repositories, not the published one; use it to extend or update the study.
+
+```console
+python scripts/repo_context_snapshot.py --db data/mined.db --out data/my_repo_context.db --limit 50
+```
+
+The collection database also stores the complete tree of every repository in
+both snapshots (34 million entries, 4.9 GB). The analyses use the trees only to
+check whether a path mentioned in an instruction file exists from the
+repository root, so the published database replaces them by those lookups
+(table `tree_lookups`). It was produced with:
+
+```console
+python scripts/repo_context_export.py --db data/my_repo_context.db --out data/repo_context_export.db
+```
+
+`repo_context_analysis.py` and `size_coverage_bias.py` give identical results
+on the collection database and on its export.
+
 ## Check generated results
 
 The most useful first comparison is between each generated `*summary.json`
 file and its namesake in `reference_results/`. Database paths can differ
 (`data/mined.db` versus `mined.db`), and the frozen GitHub replay records replay
 mode rather than the original live mode, but the analytical counts should
-match.
+match. The outputs of section L are in `reference_results/repo_context_*`.
 
 The README consolidates the definitions, commands, integrity checks, and
 limitations needed to reproduce the reported analyses. The manuscript,
-research notebook, and GitHub collection programs are intentionally outside
-this repository.
+research notebook, and the programs that searched GitHub for the July corpus
+are intentionally outside this repository.
 
 ## Licensing
 

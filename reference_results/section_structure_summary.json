@@ -2,6 +2,14 @@
   "content_families": 95585,
   "distinct_normalized_heading_names": 597918,
   "full_population": {
+    "document_content": {
+      "files_with_list_item_share": 0.7841565223787282,
+      "files_with_list_items": 85288,
+      "files_with_list_items_only_outside_explicit_sections": 1487,
+      "files_with_list_items_only_outside_explicit_sections_share": 0.0136718031701666,
+      "files_without_list_item_share": 0.21584347762127173,
+      "files_without_list_items": 23476
+    },
     "empty_sections": 138208,
     "explicit_sections": 1281374,
     "files": 108764,
@@ -500,6 +508,7 @@
       "list_and_other",
       "list_prose_and_other"
     ],
+    "document_list_presence": "at least one list item anywhere in the file, including content before the first heading and files without headings",
     "headings": "ATX and Setext headings outside backtick/tilde fences",
     "hierarchy_violation": "adjacent downward transition skipping one or more heading levels",
     "list_content": "item-marker lines plus indented or lazy continuation lines and fenced blocks contained by an active list",
@@ -510,12 +519,20 @@
     "standalone_prose": "contiguous paragraph-like lines outside list content, fenced/indented code, tables, link definitions, thematic breaks, and recognized HTML block lines",
     "top_level": "headings with no preceding open heading of a lower numeric level"
   },
-  "schema_version": 2,
+  "schema_version": 3,
   "scope": "exact-claude",
   "scope_definition": "case-insensitive basename equal to CLAUDE.md",
   "scoped_files": 108764,
   "unhashed_files": 0,
   "unique_content_population": {
+    "document_content": {
+      "files_with_list_item_share": 0.8493905947585918,
+      "files_with_list_items": 81189,
+      "files_with_list_items_only_outside_explicit_sections": 1366,
+      "files_with_list_items_only_outside_explicit_sections_share": 0.014290945231992468,
+      "files_without_list_item_share": 0.15060940524140817,
+      "files_without_list_items": 14396
+    },
     "empty_sections": 132079,
     "explicit_sections": 1225103,
     "files": 95585,

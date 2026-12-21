@@ -39,3 +39,29 @@ python scripts/verify_replication_data.py --db data/mined.db
 
 The command checks the byte size, SHA-256 digest, schema, and principal row
 counts. It opens the database read-only.
+
+# Curated-subset database
+
+The analyses of the curated subset (README sections K and L) also need:
+
+```text
+data/repo_context.db
+```
+
+It can be downloaded, zipped, from [here](https://miso.es/claude-repo-files/repo_context.zip)
+(681 MB; 2.20 GB once extracted). The zip also contains a `README.txt`
+describing the tables.
+
+- `repo_context.zip` SHA-256: `24cbda0b4aa47f0d5d0983b462153cdfe385aef2c9bf347f124d9ef22ffbed81`
+- `repo_context.db` SHA-256: `149c2ee5672bdba41103e04c0aee988fbf027673780cd7c06ea5d13184389263`
+- Repositories: the 10,016 repositories of `mined.db` with at least 10 stars;
+  the analyses keep the 8,794 that are not forks, archived or templates
+- Snapshots: `july`, the commit that was current when the repository's files
+  were mined; `head`, the latest commit, collected 16-18 December 2026
+- SQLite library used for the reported analyses: 3.49.1
+
+The same licensing terms as for `mined.db` apply. Verify it with:
+
+```console
+python scripts/verify_repo_context_data.py --db data/repo_context.db
+```
