@@ -19,11 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SUMMARY = ROOT / "results" / "repo_context" / "summary.json"
 DEFAULT_OUTPUT = ROOT / "results" / "agents_relation.pdf"
 
-# What Claude Code gets from AGENTS.md, from the most to the least: one blue, dark to light.
+# What Claude Code gets from AGENTS.md, from the most to the least. Fill lightness and
+# texture both encode the order, so the groups stay apart in print and in greyscale:
+# solid dark, hatched, and empty (outline only).
+INK = "#08306B"
 GROUPS = (
-    ("full", "Read", "#08306B"),
-    ("pointer", "May be read", "#2171B5"),
-    ("none", "Ignored", "#6BAED6"),
+    ("full", "Read", {"facecolor": INK, "hatch": None}),
+    ("pointer", "May be read", {"facecolor": "#C6DBEF", "hatch": "////"}),
+    ("none", "Ignored", {"facecolor": "white", "hatch": None}),
 )
 
 # Relation key in summary.json -> (bar label, group). Relations sharing a label are added up.
@@ -80,11 +83,15 @@ def save_figure(bars: list[Bar], total: int, output: Path) -> None:
     from matplotlib.patches import Patch
 
     matplotlib.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5, "pdf.fonttype": 42, "ps.fonttype": 42})
-    colours = {name: colour for name, _, colour in GROUPS}
+    styles = {name: style for name, _, style in GROUPS}
+    matplotlib.rcParams["hatch.color"] = INK
+    matplotlib.rcParams["hatch.linewidth"] = 0.7
     figure, axis = plt.subplots(figsize=(3.4, 2.2))
     positions = list(range(len(bars)))[::-1]
-    axis.barh(positions, [bar.pct for bar in bars], height=0.68,
-              color=[colours[bar.group] for bar in bars], edgecolor="white", linewidth=1)
+    for y, bar in zip(positions, bars):
+        style = styles[bar.group]
+        axis.barh(y, bar.pct, height=0.68, facecolor=style["facecolor"], hatch=style["hatch"],
+                  edgecolor=INK, linewidth=0.8)
     for y, bar in zip(positions, bars):
         axis.text(bar.pct + 0.6, y, f"{bar.pct:.1f}% ({bar.count:,})", va="center", fontsize=7.5, color="#222222")
     axis.set_yticks(positions, [bar.label for bar in bars])
@@ -101,9 +108,10 @@ def save_figure(bars: list[Bar], total: int, output: Path) -> None:
         axis.spines[side].set_color("#777777")
     axis.tick_params(axis="both", colors="#333333", length=3)
     axis.tick_params(axis="y", length=0)
-    axis.legend(handles=[Patch(color=colour, label=label) for _, label, colour in GROUPS],
+    axis.legend(handles=[Patch(facecolor=style["facecolor"], hatch=style["hatch"], edgecolor=INK, linewidth=0.8,
+                               label=label) for _, label, style in GROUPS],
                 title="AGENTS.md content at launch:", title_fontsize=7.3, loc="lower left", bbox_to_anchor=(-0.02, 1.0),
-                ncol=3, fontsize=7.3, frameon=False, handlelength=1.1, columnspacing=1.0, alignment="left",
+                ncol=3, fontsize=7.3, frameon=False, handlelength=1.6, handleheight=1.0, columnspacing=1.0, alignment="left",
                 borderaxespad=0.2)
     figure.tight_layout(pad=0.3)
     output.parent.mkdir(parents=True, exist_ok=True)
