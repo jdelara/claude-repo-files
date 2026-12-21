@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sqlite3
 import sys
 from collections import Counter, defaultdict
@@ -44,6 +45,7 @@ WIDTH = 200
 BANDS = ((0, 1000), (1001, 2000), (2001, 5000), (5001, 10000), (10001, 15000), (15001, 20000),
          (20001, 50000), (50001, 10 ** 9))
 HEADINGS = ("architecture", "project overview", "commands", "testing")
+CHARS_PER_TOKEN = 3.5  # as in claude_size_percentile_figure.py (Figure 1)
 
 
 def interval(size: int) -> int:
@@ -89,7 +91,8 @@ def features(item: tuple[str, str, int]) -> tuple[str, dict]:
     names = {h.normalized_name for h in structure.headings}
     lists = structure.preamble_body.list_item_count + sum(b.list_item_count for b in structure.section_bodies)
     return digest, {
-        "lines": len(text.splitlines()), "words": len(text.split()), "sections": len(structure.headings),
+        "lines": len(text.splitlines()), "words": len(text.split()),
+        "tokens": math.ceil(len(text) / CHARS_PER_TOKEN), "sections": len(structure.headings),
         "headed": bool(structure.headings), "lists": lists > 0,
         "agents_import": bool(_active_agents_import_spans(text, "CLAUDE.md")),
         "pointer": classify_content(digest, text, size).primary_category == "pointer_shim",
@@ -110,7 +113,7 @@ def statistics(rows: list[dict], weight) -> dict:
                 **{f"p{round(p * 100)}": weighted_quantile(pairs, p) for p in (.25, .5, .75, .9, .95, .99)}}
 
     headed, fenced = (lambda row: row["headed"]), (lambda row: row["fenced"])
-    out: dict = {name: spread(name) for name in ("bytes", "lines", "words")}
+    out: dict = {name: spread(name) for name in ("bytes", "lines", "words", "tokens")}
     out["sections_per_headed_file"] = spread("sections", headed)
     for limit in (200, 500, 1000):
         out[f"pct_at_least_{limit}_lines"] = percentage(lambda row: row["lines"] >= limit)

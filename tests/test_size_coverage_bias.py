@@ -41,6 +41,8 @@ class BiasTests(unittest.TestCase):
         result = scb.statistics(rows, lambda size: 3.0 if size > 1000 else 1.0)
         self.assertEqual((result["pct_at_least_200_lines"], result["pct_agents_import"]), (75.0, 25.0))
         self.assertEqual(result["pct_architecture_among_headed"], 100.0)
+        self.assertEqual(small["tokens"], 3)  # ceil(10 characters / 3.5)
+        self.assertIn("p50", result["tokens"])
 
 
 if __name__ == "__main__":
