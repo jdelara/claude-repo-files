@@ -1,0 +1,247 @@
+{
+ "curated_repositories": 8794,
+ "direct_coverage": [
+  {
+   "bytes": "0-1000",
+   "collected": 4429,
+   "tree_files": 7175,
+   "coverage_pct": 61.7
+  },
+  {
+   "bytes": "1001-2000",
+   "collected": 1718,
+   "tree_files": 3388,
+   "coverage_pct": 50.7
+  },
+  {
+   "bytes": "2001-5000",
+   "collected": 2524,
+   "tree_files": 5594,
+   "coverage_pct": 45.1
+  },
+  {
+   "bytes": "5001-10000",
+   "collected": 1058,
+   "tree_files": 3065,
+   "coverage_pct": 34.5
+  },
+  {
+   "bytes": "10001-15000",
+   "collected": 1028,
+   "tree_files": 1709,
+   "coverage_pct": 60.2
+  },
+  {
+   "bytes": "15001-20000",
+   "collected": 152,
+   "tree_files": 618,
+   "coverage_pct": 24.6
+  },
+  {
+   "bytes": "20001-50000",
+   "collected": 404,
+   "tree_files": 1061,
+   "coverage_pct": 38.1
+  },
+  {
+   "bytes": ">50000",
+   "collected": 320,
+   "tree_files": 330,
+   "coverage_pct": 97.0
+  }
+ ],
+ "statistics": {
+  "dataset_curated": {
+   "files": 11633,
+   "bytes": {
+    "mean": 6459.5,
+    "p25": 312,
+    "p50": 1741,
+    "p75": 5213,
+    "p90": 13398,
+    "p95": 27450,
+    "p99": 75554
+   },
+   "lines": {
+    "mean": 113.2,
+    "p25": 7,
+    "p50": 40,
+    "p75": 115,
+    "p90": 280,
+    "p95": 441,
+    "p99": 1126
+   },
+   "words": {
+    "mean": 800.8,
+    "p25": 39,
+    "p50": 224,
+    "p75": 671,
+    "p90": 1682,
+    "p95": 3255,
+    "p99": 9219
+   },
+   "tokens": {
+    "mean": 1782.9,
+    "p25": 84,
+    "p50": 476,
+    "p75": 1442,
+    "p90": 3710,
+    "p95": 7349,
+    "p99": 21077
+   },
+   "sections_per_headed_file": {
+    "mean": 11.6,
+    "p25": 3,
+    "p50": 7,
+    "p75": 14,
+    "p90": 27,
+    "p95": 38,
+    "p99": 74
+   },
+   "pct_at_least_200_lines": 15.12,
+   "pct_at_least_500_lines": 4.14,
+   "pct_at_least_1000_lines": 1.25,
+   "pct_headed": 83.56,
+   "pct_lists": 70.64,
+   "pct_fenced": 45.57,
+   "pct_diagram": 0.23,
+   "pct_agents_import": 10.07,
+   "pct_pointer": 20.54,
+   "pct_copied_across_repositories": 19.5,
+   "pct_headed_or_lists": 84.81,
+   "pct_shell_among_fenced": 74.55,
+   "pct_architecture_among_headed": 21.54,
+   "pct_project_overview_among_headed": 16.18,
+   "pct_commands_among_headed": 10.36,
+   "pct_testing_among_headed": 11.78
+  },
+  "trees_all": {
+   "files": 22940,
+   "bytes": {
+    "mean": 6064.1,
+    "p25": 606,
+    "p50": 2378,
+    "p75": 6288,
+    "p90": 13910,
+    "p95": 22245,
+    "p99": 56731
+   },
+   "lines": {
+    "mean": 113.6,
+    "p25": 13,
+    "p50": 48,
+    "p75": 125,
+    "p90": 287,
+    "p95": 428,
+    "p99": 945
+   },
+   "words": {
+    "mean": 748.1,
+    "p25": 67,
+    "p50": 300,
+    "p75": 786,
+    "p90": 1720,
+    "p95": 2789,
+    "p99": 7056
+   },
+   "tokens": {
+    "mean": 1667.3,
+    "p25": 153,
+    "p50": 652,
+    "p75": 1725,
+    "p90": 3826,
+    "p95": 6174,
+    "p99": 15938
+   },
+   "sections_per_headed_file": {
+    "mean": 11.2,
+    "p25": 3,
+    "p50": 7,
+    "p75": 14,
+    "p90": 26,
+    "p95": 36,
+    "p99": 62
+   },
+   "pct_at_least_200_lines": 16.04,
+   "pct_at_least_500_lines": 3.78,
+   "pct_at_least_1000_lines": 0.84,
+   "pct_headed": 88.59,
+   "pct_lists": 76.01,
+   "pct_fenced": 46.22,
+   "pct_diagram": 0.38,
+   "pct_agents_import": 10.33,
+   "pct_pointer": 14.02,
+   "pct_copied_across_repositories": 16.86,
+   "pct_headed_or_lists": 89.44,
+   "pct_shell_among_fenced": 63.87,
+   "pct_architecture_among_headed": 15.54,
+   "pct_project_overview_among_headed": 10.15,
+   "pct_commands_among_headed": 8.0,
+   "pct_testing_among_headed": 10.2
+  },
+  "trees_project": {
+   "files": 21158,
+   "bytes": {
+    "mean": 6196.6,
+    "p25": 645,
+    "p50": 2452,
+    "p75": 6439,
+    "p90": 14029,
+    "p95": 22815,
+    "p99": 58173
+   },
+   "lines": {
+    "mean": 114.0,
+    "p25": 13,
+    "p50": 49,
+    "p75": 126,
+    "p90": 287,
+    "p95": 426,
+    "p99": 945
+   },
+   "words": {
+    "mean": 764.0,
+    "p25": 71,
+    "p50": 307,
+    "p75": 802,
+    "p90": 1740,
+    "p95": 2857,
+    "p99": 7144
+   },
+   "tokens": {
+    "mean": 1707.8,
+    "p25": 161,
+    "p50": 671,
+    "p75": 1758,
+    "p90": 3892,
+    "p95": 6334,
+    "p99": 16303
+   },
+   "sections_per_headed_file": {
+    "mean": 11.2,
+    "p25": 3,
+    "p50": 7,
+    "p75": 14,
+    "p90": 26,
+    "p95": 35,
+    "p99": 62
+   },
+   "pct_at_least_200_lines": 16.05,
+   "pct_at_least_500_lines": 3.81,
+   "pct_at_least_1000_lines": 0.85,
+   "pct_headed": 88.35,
+   "pct_lists": 76.52,
+   "pct_fenced": 46.55,
+   "pct_diagram": 0.33,
+   "pct_agents_import": 10.61,
+   "pct_pointer": 14.24,
+   "pct_copied_across_repositories": 15.99,
+   "pct_headed_or_lists": 89.27,
+   "pct_shell_among_fenced": 64.84,
+   "pct_architecture_among_headed": 16.14,
+   "pct_project_overview_among_headed": 10.53,
+   "pct_commands_among_headed": 8.05,
+   "pct_testing_among_headed": 10.73
+  }
+ }
+}

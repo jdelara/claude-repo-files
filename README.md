@@ -435,6 +435,18 @@ Expected values: the median is 57 lines as collected, 86 weighted by tree
 coverage and 136 weighted by GitHub counts; files of at least 200 lines are
 17.46%, 21.06% and 39.55%.
 
+A direct check uses the complete trees of the curated subset (section L): it
+compares the dataset's `CLAUDE.md` files in those repositories with every
+`CLAUDE.md` in their July trees, on the same measures, and reports the
+coverage of each size band without weighting:
+
+```console
+python scripts/curated_tree_check.py --db data/mined.db --context-db data/repo_context.db --output results/curated_tree_check.json
+```
+
+Expected values: 11,633 files in the dataset and 22,940 in the trees; files of
+at least 200 lines are 15.12% and 16.04%, and the median is 40 and 48 lines.
+
 ### L. Curated subset at two snapshots
 
 The curated subset is the repositories of `mined.db` with at least 10 stars
