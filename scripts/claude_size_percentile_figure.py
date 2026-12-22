@@ -6,6 +6,13 @@ distribution functions (ECDFs) for bytes, lines, words, and a transparent
 character-based token estimate, with nearest-rank percentiles annotated. The
 default output is a vector PDF sized for a two-column IEEE Software figure.
 
+By default it also draws the distributions estimated for all files: each file
+is weighted by the inverse of the coverage of its size, with coverage from
+GitHub's file counts or from complete repository trees, as in
+``scripts/size_coverage_bias.py`` (whose JSON output supplies the tree
+coverage).  ``--no-estimates`` draws the collected files only, with the +30%
+token sensitivity curve instead.
+
 Example:
 
     python scripts/claude_size_percentile_figure.py \
@@ -41,6 +48,14 @@ PERCENTILE_STYLES = {
     "median": {"color": "#0072B2", "marker": "o"},
     "p90": {"color": "#E69F00", "marker": "^"},
     "p99": {"color": "#D55E00", "marker": "s"},
+}
+# Okabe-Ito purple and green, kept apart from the percentile guide colours;
+# the dash patterns keep them distinguishable under colour-vision deficiency.
+ESTIMATE_STYLES = {
+    "github": {"color": "#CC79A7", "linestyle": (0, (4, 1.6)),
+               "label": "Estimated for all files (GitHub counts)"},
+    "trees": {"color": "#009E73", "linestyle": (0, (1.2, 1.2)),
+              "label": "Estimated for all files (repository trees)"},
 }
 
 
@@ -203,6 +218,68 @@ def empirical_cdf(values: Sequence[int]) -> tuple[list[int], list[float]]:
     return x_values, percentages
 
 
+def weighted_ecdf(
+    values: Sequence[int], weights: Sequence[float]
+) -> tuple[list[int], list[float]]:
+    """Weighted ECDF over the positive values; zeros count in the total."""
+    if len(values) != len(weights) or not values:
+        raise ValueError("values and weights must be non-empty and of equal length")
+    total = float(sum(weights))
+    if total <= 0:
+        raise ValueError("weights must have a positive sum")
+    running = sum(w for v, w in zip(values, weights) if v <= 0)
+    xs: list[int] = []
+    ys: list[float] = []
+    for value, weight in sorted((v, w) for v, w in zip(values, weights) if v > 0):
+        running += weight
+        if xs and xs[-1] == value:
+            ys[-1] = 100 * running / total
+        else:
+            xs.append(value)
+            ys.append(100 * running / total)
+    return xs, ys
+
+
+def weighted_share(values: Sequence[int], weights: Sequence[float], threshold: int) -> float:
+    """Weighted percentage of values at or above the threshold."""
+    return 100 * sum(w for v, w in zip(values, weights) if v >= threshold) / sum(weights)
+
+
+def load_estimate_weights(
+    db_path: str | Path,
+    observations: Sequence[SizeObservation],
+    counts_path: str | Path,
+    coverage_path: str | Path,
+) -> dict[str, list[float]]:
+    """Per-file weights for both estimates, as in size_coverage_bias.analyze."""
+    scripts = str(Path(__file__).resolve().parent)
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import size_coverage_bias as scb
+
+    queries = json.loads(Path(counts_path).read_text(encoding="utf-8"))["queries"].values()
+    reported = {
+        scb.interval(q["lower"]): q["count"]
+        for q in queries
+        if q.get("lower") and q["upper"] - q["lower"] < scb.WIDTH
+    }
+    connection = sqlite3.connect(
+        Path(db_path).resolve().as_uri() + "?mode=ro&immutable=1", uri=True
+    )
+    try:
+        # As in size_coverage_bias: GitHub's query also matched similar names.
+        all_sizes = [row[0] for row in connection.execute("SELECT size_bytes FROM files")]
+    finally:
+        connection.close()
+    by_interval = scb.github_weights(reported, Counter(map(scb.interval, all_sizes)))
+    coverage = json.loads(Path(coverage_path).read_text(encoding="utf-8"))["coverage"]
+    by_band = [100 / band["tree_coverage_pct"] for band in coverage]
+    return {
+        "github": [by_interval[scb.interval(o.size_bytes)] for o in observations],
+        "trees": [by_band[scb.band(o.size_bytes)] for o in observations],
+    }
+
+
 def _format_axis_value(value: float, _position: float | None = None) -> str:
     if value >= 1_000_000:
         return f"{value / 1_000_000:g}M"
@@ -239,8 +316,14 @@ def save_percentile_figure(
     reading_wpm: float = DEFAULT_READING_WPM,
     line_guideline: int = DEFAULT_LINE_GUIDELINE,
     preview_dpi: int = 220,
+    estimate_weights: dict[str, Sequence[float]] | None = None,
 ) -> Path:
-    """Write a vector PDF percentile figure and an optional PNG preview."""
+    """Write a vector PDF percentile figure and an optional PNG preview.
+
+    With ``estimate_weights`` (keys of ESTIMATE_STYLES), the estimated
+    distributions for all files are drawn and the token sensitivity curve is
+    left out.
+    """
     if not observations:
         raise ValueError("no observations were provided")
     if not math.isfinite(chars_per_token) or chars_per_token <= 0:
@@ -310,13 +393,18 @@ def save_percentile_figure(
     }
     guideline_count = sum(item.line_count >= line_guideline for item in observations)
     guideline_share = 100 * guideline_count / len(observations)
+    estimate_shares = (
+        [weighted_share(line_values, w, line_guideline) for w in estimate_weights.values()]
+        if estimate_weights
+        else []
+    )
 
     figure, axes = plt.subplots(2, 2, figsize=(7.16, 4.55), sharey=True)
     figure.subplots_adjust(
         left=0.09,
         right=0.985,
         top=0.94,
-        bottom=0.17,
+        bottom=0.19 if estimate_weights else 0.17,
         hspace=0.68,
         wspace=0.18,
     )
@@ -428,6 +516,17 @@ def save_percentile_figure(
             zorder=1,
         )
         axis.set_xlim(min(positive_x) / 1.25, max(positive_x) * 1.12)
+        estimate_lines = {}
+        for name, weights in (estimate_weights or {}).items():
+            style = ESTIMATE_STYLES[name]
+            estimate_lines[name] = axis.step(
+                *weighted_ecdf(values, weights),
+                where="post",
+                color=style["color"],
+                linestyle=style["linestyle"],
+                linewidth=1.0,
+                zorder=2.6,
+            )[0]
 
         annotation_positions = {
             "median": ((5, 5), "left", "bottom"),
@@ -511,7 +610,12 @@ def save_percentile_figure(
     line_axis.text(
         0.99,
         0.04,
-        f"{guideline_share:.2f}% at or above",
+        f"{guideline_share:.2f}% at or above"
+        + (
+            f"\n({min(estimate_shares):.0f}–{max(estimate_shares):.0f}% estimated)"
+            if estimate_shares
+            else ""
+        ),
         transform=line_axis.transAxes,
         ha="right",
         va="bottom",
@@ -519,30 +623,44 @@ def save_percentile_figure(
         color="#805500",
     )
 
-    token_axis = axes[1, 1]
-    uplift_x, uplift_y = empirical_cdf(uplift_tokens)
-    uplift_line = token_axis.step(
-        uplift_x,
-        uplift_y,
-        where="post",
-        color="#666666",
-        linestyle=(0, (4, 2)),
-        linewidth=1.2,
-        zorder=4,
-    )[0]
-    token_axis.set_xlim(
-        token_axis.get_xlim()[0],
-        max(uplift_x) * 1.12,
-    )
-    token_axis.legend(
-        [ecdf_lines[token_axis], uplift_line],
-        ["Baseline", "+30% sensitivity"],
-        loc="lower right",
-        frameon=False,
-        fontsize=6.4,
-        handlelength=2.6,
-        borderaxespad=0.4,
-    )
+    if estimate_weights:
+        handles = [ecdf_lines[axes[0, 0]]] + list(estimate_lines.values())
+        labels = ["Collected files"] + [ESTIMATE_STYLES[n]["label"] for n in estimate_lines]
+        figure.legend(
+            handles,
+            labels,
+            loc="lower center",
+            ncol=len(handles),
+            frameon=False,
+            fontsize=7,
+            handlelength=2.8,
+            bbox_to_anchor=(0.5, 0.0),
+        )
+    else:
+        token_axis = axes[1, 1]
+        uplift_x, uplift_y = empirical_cdf(uplift_tokens)
+        uplift_line = token_axis.step(
+            uplift_x,
+            uplift_y,
+            where="post",
+            color="#666666",
+            linestyle=(0, (4, 2)),
+            linewidth=1.2,
+            zorder=4,
+        )[0]
+        token_axis.set_xlim(
+            token_axis.get_xlim()[0],
+            max(uplift_x) * 1.12,
+        )
+        token_axis.legend(
+            [ecdf_lines[token_axis], uplift_line],
+            ["Baseline", "+30% sensitivity"],
+            loc="lower right",
+            frameon=False,
+            fontsize=6.4,
+            handlelength=2.6,
+            borderaxespad=0.4,
+        )
 
     zero_word_count = sum(value == 0 for value in word_values)
     zero_word_note = ""
@@ -648,6 +766,21 @@ def build_parser() -> argparse.ArgumentParser:
         default=220,
         help="PNG preview resolution (default: 220)",
     )
+    parser.add_argument(
+        "--counts",
+        default="inputs/github_claude_size_counts.json",
+        help="GitHub's file counts per size (for the estimates)",
+    )
+    parser.add_argument(
+        "--coverage",
+        default="reference_results/size_coverage_bias.json",
+        help="size_coverage_bias.py output, for the tree coverage",
+    )
+    parser.add_argument(
+        "--no-estimates",
+        action="store_true",
+        help="draw the collected files only, with the token sensitivity curve",
+    )
     return parser
 
 
@@ -655,6 +788,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     arguments = build_parser().parse_args(argv)
     try:
         observations = load_observations(arguments.db, scope=arguments.scope)
+        estimate_weights = (
+            None
+            if arguments.no_estimates
+            else load_estimate_weights(
+                arguments.db, observations, arguments.counts, arguments.coverage
+            )
+        )
         output = save_percentile_figure(
             observations,
             arguments.output,
@@ -664,6 +804,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             reading_wpm=arguments.reading_wpm,
             line_guideline=arguments.line_guideline,
             preview_dpi=arguments.preview_dpi,
+            estimate_weights=estimate_weights,
         )
     except (
         FileNotFoundError,

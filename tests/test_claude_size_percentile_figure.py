@@ -15,6 +15,8 @@ from scripts.claude_size_percentile_figure import (
     nearest_rank,
     percentile_profile,
     save_percentile_figure,
+    weighted_ecdf,
+    weighted_share,
 )
 
 
@@ -109,6 +111,15 @@ class SizePercentileCalculationTests(unittest.TestCase):
         self.assertEqual(x_values, [1, 2, 4])
         self.assertEqual(percentages, [25.0, 75.0, 100.0])
 
+    def test_weighted_ecdf_and_share(self) -> None:
+        x_values, percentages = weighted_ecdf([0, 1, 2, 2], [1.0, 1.0, 1.0, 5.0])
+
+        self.assertEqual(x_values, [1, 2])  # zero is left out but counts in the total
+        self.assertEqual(percentages, [25.0, 100.0])
+        self.assertEqual(weighted_share([100, 300], [3.0, 1.0], 200), 25.0)
+        with self.assertRaises(ValueError):
+            weighted_ecdf([1], [1.0, 2.0])
+
 
 class SizePercentileFigureTests(unittest.TestCase):
     @staticmethod
@@ -164,6 +175,22 @@ class SizePercentileFigureTests(unittest.TestCase):
             self.assertNotIn(b"/Subtype /Image", first_bytes)
             self.assertEqual(first_bytes, second_pdf.read_bytes())
             self.assertTrue(preview.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
+
+    def test_writes_figure_with_estimates(self) -> None:
+        try:
+            import matplotlib  # noqa: F401
+        except ImportError:
+            self.skipTest("matplotlib is not installed")
+
+        observations = self.observations()
+        weights = {
+            "github": [1.0 + i / 10 for i in range(len(observations))],
+            "trees": [2.0] * len(observations),
+        }
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            pdf = Path(temporary_directory) / "estimates.pdf"
+            save_percentile_figure(observations, pdf, estimate_weights=weights)
+            self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
 
 
 if __name__ == "__main__":

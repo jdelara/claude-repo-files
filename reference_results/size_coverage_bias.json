@@ -1,0 +1,260 @@
+{
+  "files": 108764,
+  "coverage": [
+    {
+      "bytes": "0-1000",
+      "collected": 33969,
+      "reported_by_github": 31316,
+      "github_coverage_pct": 108.5,
+      "tree_files": 5454,
+      "tree_coverage_pct": 32.3
+    },
+    {
+      "bytes": "1001-2000",
+      "collected": 17530,
+      "reported_by_github": 16132,
+      "github_coverage_pct": 108.7,
+      "tree_files": 2481,
+      "tree_coverage_pct": 25.8
+    },
+    {
+      "bytes": "2001-5000",
+      "collected": 29722,
+      "reported_by_github": 31938,
+      "github_coverage_pct": 93.1,
+      "tree_files": 4198,
+      "tree_coverage_pct": 16.7
+    },
+    {
+      "bytes": "5001-10000",
+      "collected": 13048,
+      "reported_by_github": 38554,
+      "github_coverage_pct": 33.8,
+      "tree_files": 2396,
+      "tree_coverage_pct": 9.4
+    },
+    {
+      "bytes": "10001-15000",
+      "collected": 11639,
+      "reported_by_github": 33334,
+      "github_coverage_pct": 34.9,
+      "tree_files": 988,
+      "tree_coverage_pct": 22.4
+    },
+    {
+      "bytes": "15001-20000",
+      "collected": 1482,
+      "reported_by_github": 25325,
+      "github_coverage_pct": 5.9,
+      "tree_files": 660,
+      "tree_coverage_pct": 6.7
+    },
+    {
+      "bytes": "20001-50000",
+      "collected": 4042,
+      "reported_by_github": 35983,
+      "github_coverage_pct": 11.2,
+      "tree_files": 902,
+      "tree_coverage_pct": 10.6
+    },
+    {
+      "bytes": ">50000",
+      "collected": 4347,
+      "reported_by_github": 5445,
+      "github_coverage_pct": 79.8,
+      "tree_files": 79,
+      "tree_coverage_pct": 84.8
+    }
+  ],
+  "statistics": {
+    "as_collected": {
+      "bytes": {
+        "mean": 7406.6,
+        "p25": 553,
+        "p50": 2540,
+        "p75": 6652,
+        "p90": 13838,
+        "p95": 37541,
+        "p99": 80230
+      },
+      "lines": {
+        "mean": 139.1,
+        "p25": 14,
+        "p50": 57,
+        "p75": 135,
+        "p90": 311,
+        "p95": 521,
+        "p99": 1469
+      },
+      "words": {
+        "mean": 924.7,
+        "p25": 72,
+        "p50": 327,
+        "p75": 831,
+        "p90": 1785,
+        "p95": 4436,
+        "p99": 9929
+      },
+      "tokens": {
+        "mean": 2020.3,
+        "p25": 149,
+        "p50": 685,
+        "p75": 1794,
+        "p90": 3838,
+        "p95": 10141,
+        "p99": 22175
+      },
+      "sections_per_headed_file": {
+        "mean": 13.4,
+        "p25": 4,
+        "p50": 8,
+        "p75": 15,
+        "p90": 29,
+        "p95": 43,
+        "p99": 92
+      },
+      "pct_at_least_200_lines": 17.46,
+      "pct_at_least_500_lines": 5.23,
+      "pct_at_least_1000_lines": 2.21,
+      "pct_headed": 88.07,
+      "pct_lists": 78.42,
+      "pct_fenced": 51.67,
+      "pct_diagram": 0.21,
+      "pct_agents_import": 6.12,
+      "pct_pointer": 12.65,
+      "pct_copied_across_repositories": 13.85,
+      "pct_headed_or_lists": 89.39,
+      "pct_shell_among_fenced": 73.35,
+      "pct_architecture_among_headed": 22.44,
+      "pct_project_overview_among_headed": 17.76,
+      "pct_commands_among_headed": 12.95,
+      "pct_testing_among_headed": 8.72
+    },
+    "weighted_by_github_counts": {
+      "bytes": {
+        "mean": 11571.1,
+        "p25": 1684,
+        "p50": 7210,
+        "p75": 16124,
+        "p90": 26378,
+        "p95": 35724,
+        "p99": 67903
+      },
+      "lines": {
+        "mean": 229.1,
+        "p25": 40,
+        "p50": 136,
+        "p75": 318,
+        "p90": 540,
+        "p95": 737,
+        "p99": 1325
+      },
+      "words": {
+        "mean": 1442.8,
+        "p25": 222,
+        "p50": 901,
+        "p75": 2019,
+        "p90": 3265,
+        "p95": 4435,
+        "p99": 8402
+      },
+      "tokens": {
+        "mean": 3150.8,
+        "p25": 460,
+        "p50": 1965,
+        "p75": 4387,
+        "p90": 7170,
+        "p95": 9748,
+        "p99": 18638
+      },
+      "sections_per_headed_file": {
+        "mean": 19.9,
+        "p25": 6,
+        "p50": 14,
+        "p75": 27,
+        "p90": 44,
+        "p95": 57,
+        "p99": 88
+      },
+      "pct_at_least_200_lines": 39.55,
+      "pct_at_least_500_lines": 11.63,
+      "pct_at_least_1000_lines": 2.25,
+      "pct_headed": 93.65,
+      "pct_lists": 88.3,
+      "pct_fenced": 66.41,
+      "pct_diagram": 0.34,
+      "pct_agents_import": 3.51,
+      "pct_pointer": 6.35,
+      "pct_copied_across_repositories": 9.48,
+      "pct_headed_or_lists": 94.51,
+      "pct_shell_among_fenced": 73.63,
+      "pct_architecture_among_headed": 24.07,
+      "pct_project_overview_among_headed": 21.18,
+      "pct_commands_among_headed": 12.65,
+      "pct_testing_among_headed": 11.59
+    },
+    "weighted_by_tree_coverage": {
+      "bytes": {
+        "mean": 7269.2,
+        "p25": 1598,
+        "p50": 4135,
+        "p75": 8482,
+        "p90": 15501,
+        "p95": 27082,
+        "p99": 47602
+      },
+      "lines": {
+        "mean": 148.7,
+        "p25": 36,
+        "p50": 86,
+        "p75": 173,
+        "p90": 333,
+        "p95": 502,
+        "p99": 1094
+      },
+      "words": {
+        "mean": 913.5,
+        "p25": 207,
+        "p50": 521,
+        "p75": 1069,
+        "p90": 1975,
+        "p95": 3260,
+        "p99": 6152
+      },
+      "tokens": {
+        "mean": 1982.8,
+        "p25": 432,
+        "p50": 1108,
+        "p75": 2316,
+        "p90": 4260,
+        "p95": 7268,
+        "p99": 13091
+      },
+      "sections_per_headed_file": {
+        "mean": 14.5,
+        "p25": 6,
+        "p50": 10,
+        "p75": 18,
+        "p90": 31,
+        "p95": 42,
+        "p99": 75
+      },
+      "pct_at_least_200_lines": 21.06,
+      "pct_at_least_500_lines": 5.04,
+      "pct_at_least_1000_lines": 1.31,
+      "pct_headed": 92.69,
+      "pct_lists": 86.57,
+      "pct_fenced": 62.39,
+      "pct_diagram": 0.21,
+      "pct_agents_import": 4.01,
+      "pct_pointer": 7.52,
+      "pct_copied_across_repositories": 10.45,
+      "pct_headed_or_lists": 93.59,
+      "pct_shell_among_fenced": 74.04,
+      "pct_architecture_among_headed": 26.22,
+      "pct_project_overview_among_headed": 21.02,
+      "pct_commands_among_headed": 14.42,
+      "pct_testing_among_headed": 10.26
+    }
+  }
+}

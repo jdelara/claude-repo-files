@@ -1,0 +1,505 @@
+# Curated subset analysis
+
+## Coverage
+
+- analysis version: repo_context_analysis_v2
+- repositories collected: 10,016 / 10,016 (100.0%)
+- interim: False
+- curated repositories: 8794
+- curated repos with files over the download cap: 1
+
+## Funnel
+
+- repositories:
+  - collected: repos 10,016, claude md files 27,686
+  - available with a July commit: repos 9,797, claude md files 27,686
+  - not a fork: repos 9,795, claude md files 27,675
+  - not archived (current status): repos 9,666, claude md files 27,348
+  - not a template repository: repos 9,539, claude md files 27,081
+  - complete tree: repos 9,498, claude md files 26,501
+  - mined for a CLAUDE.md, not for a similarly named file: repos 9,123, claude md files 26,159
+  - CLAUDE.md (any case) in the July tree: repos 9,077, claude md files 26,159
+  - exact name CLAUDE.md: repos 8,908, claude md files 25,806
+  - at least one CLAUDE.md for the project: repos 8,794, claude md files 25,072
+- files:
+  - CLAUDE.md files (any case): files 25,072, repos 8,794
+  - exact name CLAUDE.md: files 24,266, repos 8,794
+  - not under template, example, test-data, vendor or skill directories: files 22,554, repos 8,794
+  - not a symbolic link: files 20,860, repos 8,528
+  - content available: files 20,554, repos 8,527
+  - neither a pointer nor empty: files 17,508, repos 7,338
+  - distinct content: files 16,573, repos 7,262
+- content classes:
+  - substantive repeated document: 15927
+  - pointer shim: 2974
+  - short ambiguous: 805
+  - generated context: 775
+  - empty placeholder: 72
+  - template scaffold: 1
+- corpus files matching july commit: 12,258 / 12,921 (94.87%)
+- repos fully matching: 9,128 / 9,405 (97.05%)
+- mined files with similar names: 161 / 13,082 (1.23%)
+
+## Sizes
+
+- regular project files:
+  - words: n=20,554, mean=775.14, p10=7, p25=75, p50=313, p75=816, p90=1,765, p95=2,882, p99=7,214, max=54,664
+  - lines: n=20,554, mean=115.42, p10=3, p25=13, p50=51, p75=128, p90=289, p95=428, p99=945, max=5,631
+- own content root:
+  - words: n=6,796, mean=1,190.18, p10=86, p25=204, p50=518, p75=1,256, p90=2,549, p95=4,887, p99=10,441, max=54,664
+  - lines: n=6,796, mean=161.95, p10=14, p25=36, p50=86, p75=186, p90=364, p95=558, p99=1,206, max=5,631
+- own content nested:
+  - words: n=10,712, mean=728.92, p10=52, p25=158, p50=358, p75=833, p90=1,726, p95=2,656, p99=5,570, max=21,792
+  - lines: n=10,712, mean=117.89, p10=11, p25=27, p50=57, p75=130, p90=293, p95=422, p99=862, max=4,312
+- curated distinct:
+  - words: n=16,573, mean=935.53, p10=76, p25=179, p50=436, p75=1,019, p90=2,020, p95=3,265, p99=7,993, max=54,664
+  - lines: n=16,573, mean=137.83, p10=13, p25=31, p50=69, p75=156, p90=323, p95=473, p99=1,017, max=5,631
+- curated over 200 lines: 3,234 / 16,573 (19.51%)
+
+## Multi file
+
+- repos with several:
+  - corpus: 851 / 8,794 (9.68%)
+  - tree any case: 2,152 / 8,794 (24.47%)
+  - tree project: 1,878 / 8,794 (21.36%)
+  - tree project without symlinks: 1,709 / 8,794 (19.43%)
+- files per repo:
+  - corpus: n=8,794, mean=1.32, p10=1, p25=1, p50=1, p75=1, p90=1, p95=2, p99=7, max=94
+  - tree any case: n=8,794, mean=2.85, p10=1, p25=1, p50=1, p75=1, p90=5, p95=10, p99=33, max=503
+  - tree project: n=8,794, mean=2.56, p10=1, p25=1, p50=1, p75=1, p90=4, p95=9, p99=29, max=503
+  - tree project without symlinks: n=8,794, mean=2.37, p10=1, p25=1, p50=1, p75=1, p90=3, p95=8, p99=25, max=503
+- bins tree project:
+  - 1: 6,916 / 8,794 (78.64%)
+  - 2: 663 / 8,794 (7.54%)
+  - 3-5: 533 / 8,794 (6.06%)
+  - 6-10: 326 / 8,794 (3.71%)
+  - >10: 356 / 8,794 (4.05%)
+- files not in corpus:
+  - nested regular: 11101
+  - nested symlink: 1127
+  - root regular: 1063
+  - root symlink: 171
+- case variants:
+  - CLAUDE.md: 24266
+  - claude.md: 783
+  - Claude.md: 12
+  - CLAUDE.MD: 11
+
+## Imports
+
+- candidates: 5714
+- outcomes:
+  - file: 3,050 / 5,714 (53.38%)
+  - not an import: 2,142 / 5,714 (37.49%)
+  - missing file: 303 / 5,714 (5.3%)
+  - outside repository: 200 / 5,714 (3.5%)
+  - directory: 19 / 5,714 (0.33%)
+- repos with any candidate: 1,717 / 8,794 (19.52%)
+- repos by outcome:
+  - directory: 12 / 8,794 (0.14%)
+  - file: 1,072 / 8,794 (12.19%)
+  - file: AGENTS.md: 809 / 8,794 (9.2%)
+  - file: other Markdown: 297 / 8,794 (3.38%)
+  - file: other file: 30 / 8,794 (0.34%)
+  - missing file: 130 / 8,794 (1.48%)
+  - not an import: 614 / 8,794 (6.98%)
+  - outside repository: 42 / 8,794 (0.48%)
+- imported kinds:
+  - AGENTS.md: 2181
+  - other Markdown: 800
+  - other file: 69
+- lexical rule vs tree:
+  - not path like/absent: 2142
+  - not path like/exists: 25
+  - path like/absent: 503
+  - path like/exists: 3044
+- examples not an import: `app.cell` (34), `mention` (27), `mmashwani` (27), `deprecated` (25), `dev` (17), `dnd-kit` (15), `modelcontextprotocol/sdk` (14), `claude` (14), `cb.tasks_config` (14), `cb.setup_task` (14), `cb.solve_task` (14), `cb.evaluate_task` (14), `theme` (13), `cloudbase/js-sdk` (13), `cloudbase/node-sdk` (13), `pytest.mark.asyncio` (12), `import` (12), `rknighton` (12), `human` (12), `xyflow/react` (10), `testing-library/react` (10), `anthropic-ai/claude-agent-sdk` (10), `qa` (10), `BotFather` (9), `-mention` (9)
+- examples missing: `AGENTS.md` (22), `databricks/appkit/CLAUDE.md` (16), `databricks/appkit-ui/CLAUDE.md` (16), `CLAUDE.local.md` (12), `RTK.md` (11), `user-research-synthesis.md` (5), `solana/web3.js` (4), `AGENTS.local.md` (4), `templates/leadership-update-template.md` (4), `.agent-os/product/roadmap.md` (4), `.claude/CLAUDE.local.md` (3), `CLAUDE_PERSONAL.md` (3), `docs/storage-billing.md` (3), `docs/egress-billing.md` (3), `billing/test/CLAUDE.md` (3), `billing/test/lib/space-billing-queue.js` (3), `.claude/CLAUDE.md` (2), `.agent/CONTEXT.md` (2), `Agents.md` (2), `docs/account-patterns.md` (2), `packages/common/src/authorization/space/spaceAccessResolver.test.ts` (2), `packages/common/src/utils/projectMemberRole.ts` (2), `./AGENTS.md` (2), `.github/workflows/ci.yml` (2), `billing/test/lib/api.ts` (2)
+
+## Interop
+
+- repos with agents md: 3,607 / 8,794 (41.02%)
+- repos with root pair: 3,165 / 8,794 (35.99%)
+- root pair relation:
+  - unconnected: 695 / 3,165 (21.96%)
+  - import: 683 / 3,165 (21.58%)
+  - prose pointer in claude md: 490 / 3,165 (15.48%)
+  - symlink: 454 / 3,165 (14.34%)
+  - mention in claude md: 451 / 3,165 (14.25%)
+  - mention in agents md: 188 / 3,165 (5.94%)
+  - identical copy: 145 / 3,165 (4.58%)
+  - prose pointer in agents md: 49 / 3,165 (1.55%)
+  - unknown: 10 / 3,165 (0.32%)
+- all directory pair relation:
+  - import: 2,132 / 7,627 (27.95%)
+  - symlink: 2,036 / 7,627 (26.69%)
+  - unconnected: 989 / 7,627 (12.97%)
+  - prose pointer in claude md: 645 / 7,627 (8.46%)
+  - mention in claude md: 562 / 7,627 (7.37%)
+  - identical copy: 559 / 7,627 (7.33%)
+  - unknown: 317 / 7,627 (4.16%)
+  - mention in agents md: 269 / 7,627 (3.53%)
+  - prose pointer in agents md: 118 / 7,627 (1.55%)
+- unconnected root pairs:
+  - overlap:
+    - different (<10%): 347 / 695 (49.93%)
+    - mostly duplicated (>=50% of lines): 250 / 695 (35.97%)
+    - partly duplicated (10-50%): 98 / 695 (14.1%)
+  - line jaccard: n=695, mean=0.25, p10=0.0, p25=0.0, p50=0.026, p75=0.5, p90=0.876, p95=0.947, p99=0.98, max=0.992
+  - line containment: n=695, mean=0.35, p10=0.0, p25=0.0, p50=0.1, p75=0.857, p90=0.976, p95=0.992, p99=1.0, max=1.0
+- other agents:
+  - any besides agents md: 1,443 / 8,794 (16.41%)
+  - copilot: 679 / 8,794 (7.72%)
+  - cursor: 573 / 8,794 (6.52%)
+  - gemini md: 433 / 8,794 (4.92%)
+  - windsurf: 73 / 8,794 (0.83%)
+  - cline: 49 / 8,794 (0.56%)
+  - aider: 31 / 8,794 (0.35%)
+  - kiro: 29 / 8,794 (0.33%)
+  - roo: 18 / 8,794 (0.2%)
+  - continue: 3 / 8,794 (0.03%)
+  - replit: 2 / 8,794 (0.02%)
+
+## Copies
+
+- root pairs:
+  - not copies: 1,481 / 3,050 (48.56%)
+  - single source: 1,108 / 3,050 (36.33%)
+  - diverged: 246 / 3,050 (8.07%)
+  - equivalent: 215 / 3,050 (7.05%)
+- diverged among copies: 246 / 461 (53.36%)
+- state at head with new commits:
+  - equivalent:
+    - equivalent: 100 / 172 (58.14%)
+    - a file was removed: 23 / 172 (13.37%)
+    - diverged: 22 / 172 (12.79%)
+    - single source: 20 / 172 (11.63%)
+    - not copies: 7 / 172 (4.07%)
+  - diverged:
+    - diverged: 130 / 209 (62.2%)
+    - not copies: 29 / 209 (13.88%)
+    - single source: 24 / 209 (11.48%)
+    - a file was removed: 21 / 209 (10.05%)
+    - equivalent: 5 / 209 (2.39%)
+- files edited since july:
+  - equivalent:
+    - neither: 75 / 143 (52.45%)
+    - both: 59 / 143 (41.26%)
+    - only agents md: 5 / 143 (3.5%)
+    - only claude md: 4 / 143 (2.8%)
+  - diverged:
+    - both: 113 / 184 (61.41%)
+    - neither: 44 / 184 (23.91%)
+    - only agents md: 19 / 184 (10.33%)
+    - only claude md: 8 / 184 (4.35%)
+
+## Effective
+
+- repos measured: 8209
+- repos without readable root file: 585
+- words:
+  - root: n=8,209, mean=1,038.45, p10=14, p25=106, p50=424, p75=1,096, p90=2,164, p95=4,398, p99=9,703, max=54,664
+  - with imports: n=8,209, mean=1,242.58, p10=45, p25=197, p50=542, p75=1,333, p90=2,811, p95=4,910, p99=10,443, max=54,664
+  - launch: n=8,209, mean=1,311.15, p10=46, p25=201, p50=554, p75=1,372, p90=2,995, p95=5,169, p99=11,317, max=54,664
+  - longest chain: n=8,209, mean=1,624.45, p10=51, p25=219, p50=623, p75=1,644, p90=4,139, p95=6,530, p99=13,977, max=54,664
+- repos where launch set exceeds root file: 1,099 / 8,209 (13.39%)
+- launch to root ratio when larger: n=1,099, mean=297.2, p10=1.99, p25=6.59, p50=32.11, p75=180.0, p90=772.0, p95=1,617.0, p99=4,430.0, max=10,179.0
+- repos with unscoped rules: 219 / 8,209 (2.67%)
+- repos with imported files: 938 / 8,209 (11.43%)
+- repos with unreadable parts: 2 / 8,209 (0.02%)
+
+## Claude dir
+
+- repos with any: 2,715 / 8,794 (30.87%)
+- repos:
+  - agents: 595 / 8,794 (6.77%)
+  - commands: 784 / 8,794 (8.92%)
+  - hooks: 584 / 8,794 (6.64%)
+  - permission rules: 901 / 8,794 (10.25%)
+  - rules: 310 / 8,794 (3.53%)
+  - settings.json: 1,162 / 8,794 (13.21%)
+  - settings.local.json: 362 / 8,794 (4.12%)
+  - skills: 1,380 / 8,794 (15.69%)
+- items when present:
+  - agents: n=595, mean=7.94, p10=1, p25=2, p50=3, p75=7, p90=15, p95=25, p99=117, max=187
+  - commands: n=784, mean=8.84, p10=1, p25=1, p50=3, p75=9, p90=16, p95=28, p99=117, max=348
+  - rules: n=310, mean=6.52, p10=1, p25=2, p50=4, p75=8, p90=13, p95=18, p99=31, max=74
+  - skills: n=1,380, mean=7.86, p10=1, p25=1, p50=3, p75=8, p90=16, p95=26, p99=73, max=487
+
+## Changes
+
+- repos in both: 8770
+- repos with new commits: 6,443 / 8,770 (73.47%)
+- among repos with new commits:
+  - all claude md removed: 575 / 6,443 (8.92%)
+  - removed but agents md present: 446 / 6,443 (6.92%)
+  - agents md july: 2,985 / 6,443 (46.33%)
+  - agents md head: 3,578 / 6,443 (55.53%)
+  - agents md added: 649 / 6,443 (10.07%)
+  - agents md removed: 56 / 6,443 (0.87%)
+  - several files july: 1,455 / 6,443 (22.58%)
+  - several files head: 1,369 / 6,443 (21.25%)
+- root file modified: 2,760 / 5,027 (54.9%)
+- modified root files:
+  - grew: 1,866 / 2,353 (79.3%)
+  - word change: n=2,353, mean=902.99, p10=-167, p25=10, p50=134, p75=654, p90=2,436, p95=4,871, p99=23,492, max=86,898
+  - size ratio: n=2,353, mean=5.81, p10=0.74, p25=1.014, p50=1.192, p75=1.77, p90=3.078, p95=5.007, p99=18.678, max=8,466.0
+- root state transitions:
+  - own content -> own content: 4,023 / 6,443 (62.44%)
+  - pointer -> pointer: 868 / 6,443 (13.47%)
+  - own content -> absent: 411 / 6,443 (6.38%)
+  - absent -> absent: 348 / 6,443 (5.4%)
+  - own content -> pointer: 271 / 6,443 (4.21%)
+  - symlink -> symlink: 190 / 6,443 (2.95%)
+  - pointer -> absent: 108 / 6,443 (1.68%)
+  - own content -> symlink: 68 / 6,443 (1.06%)
+  - symlink -> absent: 43 / 6,443 (0.67%)
+  - pointer -> own content: 42 / 6,443 (0.65%)
+  - absent -> own content: 22 / 6,443 (0.34%)
+  - pointer -> symlink: 18 / 6,443 (0.28%)
+  - absent -> pointer: 14 / 6,443 (0.22%)
+  - symlink -> pointer: 6 / 6,443 (0.09%)
+  - symlink -> own content: 3 / 6,443 (0.05%)
+  - absent -> symlink: 3 / 6,443 (0.05%)
+  - empty -> own content: 2 / 6,443 (0.03%)
+  - pointer -> empty: 2 / 6,443 (0.03%)
+  - empty -> empty: 1 / 6,443 (0.02%)
+
+## References
+
+- july:
+  - links and imports:
+    - broken references: 909 / 14,465 (6.28%)
+    - repos with a broken reference: 293 / 2,447 (11.97%)
+  - mentions:
+    - broken references: 12,393 / 35,056 (35.35%)
+    - repos with a broken reference: 2,138 / 4,725 (45.25%)
+- head:
+  - links and imports:
+    - broken references: 1,005 / 20,251 (4.96%)
+    - repos with a broken reference: 239 / 2,640 (9.05%)
+  - mentions:
+    - broken references: 11,783 / 35,864 (32.85%)
+    - repos with a broken reference: 2,046 / 4,446 (46.02%)
+- fate of july references in repos with new commits:
+  - links and imports:
+    - ok:
+      - still ok: 8,377 / 11,230 (74.59%)
+      - source removed: 1,471 / 11,230 (13.1%)
+      - reference dropped: 1,310 / 11,230 (11.67%)
+      - now broken: 72 / 11,230 (0.64%)
+    - broken:
+      - still broken: 463 / 696 (66.52%)
+      - source removed: 124 / 696 (17.82%)
+      - reference dropped: 97 / 696 (13.94%)
+      - fixed: 12 / 696 (1.72%)
+  - mentions:
+    - ok:
+      - still ok: 11,491 / 18,125 (63.4%)
+      - reference dropped: 4,209 / 18,125 (23.22%)
+      - source removed: 2,365 / 18,125 (13.05%)
+      - now broken: 60 / 18,125 (0.33%)
+    - broken:
+      - still broken: 5,183 / 8,728 (59.38%)
+      - reference dropped: 2,196 / 8,728 (25.16%)
+      - source removed: 1,327 / 8,728 (15.2%)
+      - fixed: 22 / 8,728 (0.25%)
+- repos with a newly broken reference:
+  - links and imports: 8 / 2,056 (0.39%)
+  - mentions: 42 / 3,629 (1.16%)
+- newly broken by source edit:
+  - links and imports: source edited: 66
+  - mentions: source edited: 49
+  - mentions: source unchanged: 11
+  - links and imports: source unchanged: 6
+- examples newly broken: `.claude/CLAUDE.md` (2), `CHANGELOG.md` (2), `AGENTS.md` (2), `EMAIL-TESTING.md` (2), `../../docs/agent/README.md` (2), `../../docs/agent/apis/front-end-apis.md` (2), `../../docs/agent/apis/api-flow-maps.md` (2), `../../docs/agent/coding-standards.md` (2), `../../docs/agent/scope-and-principles.md` (2), `../../docs/agent/workflow.md` (2), `../../docs/agent/features/enrichment.md` (2), `../../docs/agent/features/jd-match.md` (2), `../../docs/agent/features/custom-sections.md` (2), `../../docs/agent/features/i18n.md` (2), `../../docs/agent/design/pdf-template-guide.md` (2), `../../docs/agent/design/template-system.md` (2), `../../docs/agent/testing-strategy.md` (2), `.claude/skills/INDEX.md` (2), `README-fall.md` (1), `README_old.md` (1), `openwiki/quickstart.md` (1), `.claude/skills/pre-commit-check/SKILL.md` (1), `.claude/skills/format-commit/SKILL.md` (1), `.claude/skills/code-review/SKILL.md` (1), `plugin-antigravity/overlays/skills/setup/SKILL.md` (1)
+
+## Size threshold
+
+- all files:
+  - files: 10227
+  - over limit july: 2,201 / 10,227 (21.52%)
+  - over limit head: 2,169 / 10,227 (21.21%)
+  - crossed upwards: 327 / 8,026 (4.07%)
+  - returned below: 359 / 2,201 (16.31%)
+  - returned below as pointer or empty: 93 / 2,201 (4.23%)
+- root files:
+  - files: 4310
+  - over limit july: 1,098 / 4,310 (25.48%)
+  - over limit head: 1,081 / 4,310 (25.08%)
+  - crossed upwards: 165 / 3,212 (5.14%)
+  - returned below: 182 / 1,098 (16.58%)
+  - returned below as pointer or empty: 60 / 1,098 (5.46%)
+- edited files:
+  - files: 5605
+  - over limit july: 1,490 / 5,605 (26.58%)
+  - over limit head: 1,458 / 5,605 (26.01%)
+  - crossed upwards: 327 / 4,115 (7.95%)
+  - returned below: 359 / 1,490 (24.09%)
+  - returned below as pointer or empty: 93 / 1,490 (6.24%)
+- files new at head:
+  - files: 2413
+  - over limit: 205 / 2,413 (8.5%)
+
+## Relocation
+
+- root files with own content in repos with new commits: 4773
+- shrank: 996 / 4,773 (20.87%)
+- shrank into:
+  - own content -> absent: 411 / 996 (41.27%)
+  - own content -> pointer: 271 / 996 (27.21%)
+  - own content -> own content: 246 / 996 (24.7%)
+  - own content -> symlink: 68 / 996 (6.83%)
+- outcome:
+  - deleted (<10%): 534 / 933 (57.23%)
+  - moved (>=50% of removed lines found): 289 / 933 (30.98%)
+  - partly moved (10-50%): 110 / 933 (11.79%)
+  - too few lines to trace: 63 / 996 (6.33%)
+- share of removed lines found: n=933, mean=0.29, p10=0.0, p25=0.0, p50=0.029, p75=0.671, p90=0.933, p95=0.987, p99=1.0, max=1.0
+- main destination when moved:
+  - root AGENTS.md: 240 / 289 (83.04%)
+  - other referenced file: 31 / 289 (10.73%)
+  - nested CLAUDE.md: 10 / 289 (3.46%)
+  - nested AGENTS.md: 4 / 289 (1.38%)
+  - .claude/rules: 3 / 289 (1.04%)
+  - .claude/skills: 1 / 289 (0.35%)
+- files added:
+  - when root shrank:
+    - root AGENTS.md added: 401 / 996 (40.26%)
+    - .claude/ rules, skills, agents or commands added: 156 / 996 (15.66%)
+    - more nested CLAUDE.md files: 84 / 996 (8.43%)
+  - otherwise:
+    - root AGENTS.md added: 189 / 3,777 (5.0%)
+    - .claude/ rules, skills, agents or commands added: 395 / 3,777 (10.46%)
+    - more nested CLAUDE.md files: 185 / 3,777 (4.9%)
+
+## Relation changes
+
+- repos: 6443
+- july to head:
+  - read:
+    - read: 941 / 1,106 (85.08%)
+    - pointer: 6 / 1,106 (0.54%)
+    - ignored: 8 / 1,106 (0.72%)
+    - only claude md: 3 / 1,106 (0.27%)
+    - only agents md: 131 / 1,106 (11.84%)
+    - neither: 17 / 1,106 (1.54%)
+  - pointer:
+    - read: 87 / 790 (11.01%)
+    - pointer: 619 / 790 (78.35%)
+    - ignored: 7 / 790 (0.89%)
+    - only claude md: 1 / 790 (0.13%)
+    - only agents md: 71 / 790 (8.99%)
+    - neither: 5 / 790 (0.63%)
+  - ignored:
+    - read: 79 / 746 (10.59%)
+    - pointer: 73 / 746 (9.79%)
+    - ignored: 527 / 746 (70.64%)
+    - only claude md: 7 / 746 (0.94%)
+    - only agents md: 47 / 746 (6.3%)
+    - neither: 13 / 746 (1.74%)
+  - only claude md:
+    - read: 245 / 3,406 (7.19%)
+    - pointer: 65 / 3,406 (1.91%)
+    - ignored: 120 / 3,406 (3.52%)
+    - only claude md: 2,700 / 3,406 (79.27%)
+    - only agents md: 183 / 3,406 (5.37%)
+    - neither: 93 / 3,406 (2.73%)
+  - only agents md:
+    - read: 5 / 72 (6.94%)
+    - pointer: 2 / 72 (2.78%)
+    - ignored: 1 / 72 (1.39%)
+    - only agents md: 64 / 72 (88.89%)
+  - neither:
+    - read: 16 / 315 (5.08%)
+    - pointer: 4 / 315 (1.27%)
+    - ignored: 2 / 315 (0.63%)
+    - only claude md: 9 / 315 (2.86%)
+    - only agents md: 15 / 315 (4.76%)
+    - neither: 269 / 315 (85.4%)
+  - unknown:
+    - read: 1 / 8 (12.5%)
+    - only agents md: 1 / 8 (12.5%)
+    - neither: 1 / 8 (12.5%)
+    - unknown: 5 / 8 (62.5%)
+- july groups:
+  - read: 1,106 / 6,443 (17.17%)
+  - pointer: 790 / 6,443 (12.26%)
+  - ignored: 746 / 6,443 (11.58%)
+  - only claude md: 3,406 / 6,443 (52.86%)
+  - only agents md: 72 / 6,443 (1.12%)
+  - neither: 315 / 6,443 (4.89%)
+  - unknown: 8 / 6,443 (0.12%)
+- head groups:
+  - read: 1,374 / 6,443 (21.33%)
+  - pointer: 769 / 6,443 (11.94%)
+  - ignored: 665 / 6,443 (10.32%)
+  - only claude md: 2,720 / 6,443 (42.22%)
+  - only agents md: 512 / 6,443 (7.95%)
+  - neither: 398 / 6,443 (6.18%)
+  - unknown: 5 / 6,443 (0.08%)
+- most common changes:
+  - only claude md -> only agents md: 183
+  - only claude md -> import: 166
+  - only claude md -> neither: 93
+  - only claude md -> unconnected: 69
+  - only claude md -> symlink: 69
+  - import -> only agents md: 63
+  - symlink -> only agents md: 53
+  - only claude md -> mention in claude md: 51
+  - unconnected -> import: 44
+  - prose pointer in claude md -> import: 43
+  - only claude md -> mention in agents md: 40
+  - mention in claude md -> only agents md: 38
+  - unconnected -> mention in claude md: 38
+  - prose pointer in claude md -> only agents md: 33
+  - unconnected -> only agents md: 27
+  - mention in claude md -> import: 25
+  - mention in agents md -> mention in claude md: 18
+  - identical copy -> only agents md: 15
+  - neither -> only agents md: 15
+  - mention in agents md -> import: 14
+
+## Removals
+
+- repos with new commits: 6443
+- removed all claude md: 575 / 6,443 (8.92%)
+- removal rate by july feature:
+  - root state:
+    - own content: 388 / 4,773 (8.13%)
+    - pointer: 103 / 1,038 (9.92%)
+    - absent: 43 / 387 (11.11%)
+    - symlink: 41 / 242 (16.94%)
+    - empty: 0 / 3 (0.0%)
+  - agents md relation:
+    - only claude md: 259 / 3,406 (7.6%)
+    - read: 142 / 1,106 (12.84%)
+    - pointer: 71 / 790 (8.99%)
+    - ignored: 58 / 746 (7.77%)
+    - neither: 34 / 315 (10.79%)
+    - only agents md: 9 / 72 (12.5%)
+    - unknown: 2 / 8 (25.0%)
+  - several claude md:
+    - False: 438 / 4,988 (8.78%)
+    - True: 137 / 1,455 (9.42%)
+  - claude dir:
+    - False: 403 / 4,349 (9.27%)
+    - True: 172 / 2,094 (8.21%)
+  - root copied in other repos:
+    - False: 542 / 6,142 (8.82%)
+    - True: 33 / 301 (10.96%)
+  - stars:
+    - 10-49: 250 / 3,019 (8.28%)
+    - 50-499: 194 / 2,160 (8.98%)
+    - >=500: 131 / 1,264 (10.36%)
+- root words july:
+  - removed: n=530, mean=987.66, p10=9, p25=69, p50=387, p75=1,147, p90=2,456, p95=4,318, p99=7,964, max=16,449
+  - kept: n=5,509, mean=1,142.71, p10=11, p25=89, p50=438, p75=1,190, p90=2,521, p95=4,910, p99=10,623, max=54,664
+- age days at july commit:
+  - removed: n=575, mean=1,254.72, p10=84, p25=177, p50=620, p75=2,013, p90=3,536, p95=4,133, p99=5,313, max=6,706
+  - kept: n=5,868, mean=1,202.46, p10=70, p25=146, p50=510, p75=1,992, p90=3,384, p95=4,176, p99=5,380, max=6,713
+- after removal:
+  - AGENTS.md kept or added: 446 / 575 (77.57%)
+  - no agent files: 115 / 575 (20.0%)
+  - other agent files: 10 / 575 (1.74%)
+  - .claude/ kept: 4 / 575 (0.7%)

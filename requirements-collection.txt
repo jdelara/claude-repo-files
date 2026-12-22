@@ -1,0 +1,4 @@
+# Optional dependencies: scripts/repo_context_snapshot.py (collection from the
+# GitHub API) and scripts/duplicate_labelling.py (labelling workbooks).
+requests==2.34.2
+openpyxl==3.1.5

@@ -1,0 +1,61 @@
+{
+  "files": 108764,
+  "identity": {
+    "exact": {
+      "duplicate_groups": 3423,
+      "files_in_duplicate_groups": 16602,
+      "cross_repository_groups": 2989,
+      "files_in_cross_repository_groups": 15060,
+      "files_in_cross_repository_groups_pct": 13.85,
+      "within_repository_groups": 1273,
+      "files_in_within_repository_groups": 5425,
+      "repositories_with_within_groups": 1107
+    },
+    "line_endings": {
+      "duplicate_groups": 3410,
+      "files_in_duplicate_groups": 16877,
+      "cross_repository_groups": 2979,
+      "files_in_cross_repository_groups": 15347,
+      "files_in_cross_repository_groups_pct": 14.11,
+      "within_repository_groups": 1278,
+      "files_in_within_repository_groups": 5461,
+      "repositories_with_within_groups": 1115
+    },
+    "whitespace": {
+      "duplicate_groups": 3408,
+      "files_in_duplicate_groups": 16960,
+      "cross_repository_groups": 2977,
+      "files_in_cross_repository_groups": 15428,
+      "files_in_cross_repository_groups_pct": 14.18,
+      "within_repository_groups": 1279,
+      "files_in_within_repository_groups": 5466,
+      "repositories_with_within_groups": 1115
+    }
+  },
+  "cross_repository_classes": {
+    "pointer_shim": {
+      "files": 7051,
+      "groups": 905
+    },
+    "substantive_repeated_document": {
+      "files": 5596,
+      "groups": 1798
+    },
+    "empty_placeholder": {
+      "files": 1021,
+      "groups": 12
+    },
+    "generated_context": {
+      "files": 711,
+      "groups": 59
+    },
+    "short_ambiguous": {
+      "files": 670,
+      "groups": 211
+    },
+    "template_scaffold": {
+      "files": 11,
+      "groups": 4
+    }
+  }
+}

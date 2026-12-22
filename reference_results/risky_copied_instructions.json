@@ -1,0 +1,95 @@
+{
+  "files": 108764,
+  "patterns": {
+    "skip_permission_checks": {
+      "permits": {
+        "files": 381,
+        "pct_of_files": 0.35,
+        "repositories": 360,
+        "contents_copied_across_repositories": 5,
+        "files_with_copied_contents": 59,
+        "repositories_with_copied_contents": 52
+      },
+      "prohibits": {
+        "files": 118,
+        "pct_of_files": 0.108,
+        "repositories": 115,
+        "contents_copied_across_repositories": 2,
+        "files_with_copied_contents": 5,
+        "repositories_with_copied_contents": 5
+      }
+    },
+    "act_without_confirmation": {
+      "permits": {
+        "files": 300,
+        "pct_of_files": 0.276,
+        "repositories": 297,
+        "contents_copied_across_repositories": 7,
+        "files_with_copied_contents": 18,
+        "repositories_with_copied_contents": 18
+      },
+      "prohibits": {
+        "files": 95,
+        "pct_of_files": 0.087,
+        "repositories": 95,
+        "contents_copied_across_repositories": 3,
+        "files_with_copied_contents": 6,
+        "repositories_with_copied_contents": 6
+      }
+    },
+    "skip_git_hooks": {
+      "permits": {
+        "files": 315,
+        "pct_of_files": 0.29,
+        "repositories": 315,
+        "contents_copied_across_repositories": 2,
+        "files_with_copied_contents": 7,
+        "repositories_with_copied_contents": 7
+      },
+      "prohibits": {
+        "files": 709,
+        "pct_of_files": 0.652,
+        "repositories": 654,
+        "contents_copied_across_repositories": 28,
+        "files_with_copied_contents": 117,
+        "repositories_with_copied_contents": 76
+      }
+    },
+    "force_push": {
+      "permits": {
+        "files": 222,
+        "pct_of_files": 0.204,
+        "repositories": 221,
+        "contents_copied_across_repositories": 2,
+        "files_with_copied_contents": 5,
+        "repositories_with_copied_contents": 5
+      },
+      "prohibits": {
+        "files": 144,
+        "pct_of_files": 0.132,
+        "repositories": 142,
+        "contents_copied_across_repositories": 1,
+        "files_with_copied_contents": 2,
+        "repositories_with_copied_contents": 2
+      }
+    },
+    "pipe_download_to_shell": {
+      "permits": {
+        "files": 401,
+        "pct_of_files": 0.369,
+        "repositories": 396,
+        "contents_copied_across_repositories": 11,
+        "files_with_copied_contents": 27,
+        "repositories_with_copied_contents": 27
+      },
+      "prohibits": {
+        "files": 66,
+        "pct_of_files": 0.061,
+        "repositories": 66,
+        "contents_copied_across_repositories": 2,
+        "files_with_copied_contents": 5,
+        "repositories_with_copied_contents": 5
+      }
+    }
+  }
+}

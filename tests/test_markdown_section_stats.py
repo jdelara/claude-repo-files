@@ -145,6 +145,20 @@ Second paragraph
         self.assertEqual(fenced.list_item_count, 2)
         self.assertEqual(fenced.list_content_line_count, 4)
 
+    def test_counts_lists_before_the_first_heading_and_without_headings(self):
+        headed = parse_document_structure(
+            "```text\n- ignored fenced marker\n```\n"
+            "- preamble item\n# Heading\nplain body\n"
+        )
+        headingless = parse_document_structure("Introduction\n1. numbered item\n")
+
+        self.assertEqual(headed.preamble_body.list_item_count, 1)
+        self.assertFalse(
+            any(body.list_item_count for body in headed.section_bodies)
+        )
+        self.assertEqual(headingless.preamble_body.list_item_count, 1)
+        self.assertEqual(headingless.section_bodies, ())
+
 
 class MarkdownSectionAnalysisTests(unittest.TestCase):
     def setUp(self):
@@ -187,6 +201,7 @@ class MarkdownSectionAnalysisTests(unittest.TestCase):
 
         full = summary["full_population"]
         unique = summary["unique_content_population"]
+        self.assertEqual(summary["schema_version"], 3)
         self.assertEqual(summary["scoped_files"], 3)
         self.assertEqual(summary["content_families"], 2)
         self.assertEqual(full["files"], 3)
@@ -253,6 +268,67 @@ class MarkdownSectionAnalysisTests(unittest.TestCase):
             arguments.list_distribution_output,
             "section_list_item_distribution.csv",
         )
+
+    def test_reports_list_presence_over_the_entire_document(self):
+        preamble = "- preamble item\n# Heading\nplain body\n"
+        headingless = "Introduction\n1. numbered item\n"
+        preamble_hash = hashlib.sha256(preamble.encode()).hexdigest()
+        headingless_hash = hashlib.sha256(headingless.encode()).hexdigest()
+        connection = sqlite3.connect(self.db_path)
+        try:
+            connection.executemany(
+                "INSERT INTO files VALUES (?, ?, ?, ?, ?, ?)",
+                [
+                    (
+                        5,
+                        "e/repo",
+                        "CLAUDE.md",
+                        preamble_hash,
+                        len(preamble),
+                        preamble,
+                    ),
+                    (
+                        6,
+                        "f/repo",
+                        "nested/claude.md",
+                        headingless_hash,
+                        len(headingless),
+                        headingless,
+                    ),
+                ],
+            )
+            connection.commit()
+        finally:
+            connection.close()
+
+        summary, families, _headings = analyze_markdown_sections(self.db_path)
+        full = summary["full_population"]
+        unique = summary["unique_content_population"]
+        full_document = full["document_content"]
+        unique_document = unique["document_content"]
+
+        self.assertEqual(full_document["files_with_list_items"], 4)
+        self.assertEqual(full_document["files_with_list_item_share"], 4 / 5)
+        self.assertEqual(full_document["files_without_list_items"], 1)
+        self.assertEqual(
+            full_document[
+                "files_with_list_items_only_outside_explicit_sections"
+            ],
+            2,
+        )
+        self.assertEqual(unique_document["files_with_list_items"], 3)
+        self.assertEqual(unique_document["files_with_list_item_share"], 3 / 4)
+        self.assertEqual(
+            full["section_content"]["files_with_list_bearing_sections"],
+            2,
+        )
+
+        by_hash = {family.content_hash: family for family in families}
+        self.assertTrue(by_hash[preamble_hash].has_list_items_anywhere)
+        self.assertEqual(by_hash[preamble_hash].document_list_item_count, 1)
+        self.assertEqual(by_hash[preamble_hash].preamble_list_item_count, 1)
+        self.assertEqual(by_hash[preamble_hash].total_list_items, 0)
+        self.assertTrue(by_hash[headingless_hash].has_list_items_anywhere)
 
 
 if __name__ == "__main__":

@@ -5,6 +5,10 @@ The default population is files whose case-insensitive basename is exactly
 number of stored copies to produce both full-population and content-deduplicated
 statistics.
 
+The summary also reports whether each complete file contains at least one
+list item. Unlike the section-only measures, this file-level measure includes
+content before the first heading and documents without headings.
+
 The self-contained block parser recognizes ATX and Setext headings while
 ignoring heading-like lines inside backtick or tilde fenced code blocks. A
 section length is the non-overlapping content segment after one heading and
@@ -106,6 +110,7 @@ class SectionBodyMetrics:
 @dataclass(frozen=True)
 class DocumentStructure:
     headings: tuple[Heading, ...]
+    preamble_body: SectionBodyMetrics
     top_level_sections: int
     maximum_relative_depth: int
     skipped_level_jumps: int
@@ -131,6 +136,9 @@ class ContentFamilyStructure:
     starts_below_h1: bool
     h1_count: int
     empty_sections: int
+    has_list_items_anywhere: bool
+    document_list_item_count: int
+    preamble_list_item_count: int
     sections_with_list_items: int
     sections_with_standalone_prose: int
     total_list_items: int
@@ -511,9 +519,12 @@ def parse_headings(content: str) -> tuple[Heading, ...]:
 def parse_document_structure(content: str) -> DocumentStructure:
     lines = content.splitlines()
     headings = parse_headings(content)
+    preamble_stop = headings[0].start_line if headings else len(lines)
+    preamble_body = _measure_section_body(lines[:preamble_stop])
     if not headings:
         return DocumentStructure(
             headings=(),
+            preamble_body=preamble_body,
             top_level_sections=0,
             maximum_relative_depth=0,
             skipped_level_jumps=0,
@@ -554,6 +565,7 @@ def parse_document_structure(content: str) -> DocumentStructure:
 
     return DocumentStructure(
         headings=headings,
+        preamble_body=preamble_body,
         top_level_sections=top_level_sections,
         maximum_relative_depth=maximum_depth,
         skipped_level_jumps=skipped_jumps,
@@ -619,6 +631,8 @@ class PopulationAccumulator:
         self.headed_files_without_h1 = 0
         self.files_with_multiple_h1 = 0
         self.files_with_empty_sections = 0
+        self.files_with_list_items = 0
+        self.files_with_list_items_only_outside_sections = 0
         self.files_with_list_bearing_sections = 0
         self.files_with_standalone_prose_sections = 0
         self.total_sections = 0
@@ -648,6 +662,12 @@ class PopulationAccumulator:
 
     def add(self, structure: DocumentStructure, weight: int) -> None:
         section_count = len(structure.headings)
+        section_has_list_items = any(
+            body.list_item_count for body in structure.section_bodies
+        )
+        document_has_list_items = bool(
+            structure.preamble_body.list_item_count or section_has_list_items
+        )
         self.files += weight
         self.files_with_headings += weight if section_count else 0
         self.files_with_skipped_jumps += weight if structure.skipped_level_jumps else 0
@@ -658,8 +678,12 @@ class PopulationAccumulator:
         )
         self.files_with_multiple_h1 += weight if structure.h1_count > 1 else 0
         self.files_with_empty_sections += weight if structure.empty_sections else 0
+        self.files_with_list_items += weight if document_has_list_items else 0
+        self.files_with_list_items_only_outside_sections += (
+            weight if document_has_list_items and not section_has_list_items else 0
+        )
         self.files_with_list_bearing_sections += (
-            weight if any(body.list_item_count for body in structure.section_bodies) else 0
+            weight if section_has_list_items else 0
         )
         self.files_with_standalone_prose_sections += (
             weight
@@ -729,6 +753,26 @@ class PopulationAccumulator:
         }
         return {
             "files": self.files,
+            "document_content": {
+                "files_with_list_items": self.files_with_list_items,
+                "files_with_list_item_share": (
+                    self.files_with_list_items / self.files if self.files else 0.0
+                ),
+                "files_without_list_items": self.files - self.files_with_list_items,
+                "files_without_list_item_share": (
+                    (self.files - self.files_with_list_items) / self.files
+                    if self.files
+                    else 0.0
+                ),
+                "files_with_list_items_only_outside_explicit_sections": (
+                    self.files_with_list_items_only_outside_sections
+                ),
+                "files_with_list_items_only_outside_explicit_sections_share": (
+                    self.files_with_list_items_only_outside_sections / self.files
+                    if self.files
+                    else 0.0
+                ),
+            },
             "files_with_headings": headed,
             "files_with_heading_share": headed / self.files if self.files else 0.0,
             "files_without_headings": self.files - headed,
@@ -921,6 +965,10 @@ def analyze_markdown_sections(
             list_item_values = tuple(
                 body.list_item_count for body in structure.section_bodies
             )
+            section_list_item_count = sum(list_item_values)
+            document_list_item_count = (
+                structure.preamble_body.list_item_count + section_list_item_count
+            )
             median_list_items, mean_list_items, maximum_list_items = (
                 _family_value_summary(list_item_values)
             )
@@ -945,6 +993,11 @@ def analyze_markdown_sections(
                     starts_below_h1=structure.starts_below_h1,
                     h1_count=structure.h1_count,
                     empty_sections=structure.empty_sections,
+                    has_list_items_anywhere=document_list_item_count > 0,
+                    document_list_item_count=document_list_item_count,
+                    preamble_list_item_count=(
+                        structure.preamble_body.list_item_count
+                    ),
                     sections_with_list_items=sum(
                         bool(body.list_item_count) for body in structure.section_bodies
                     ),
@@ -952,9 +1005,7 @@ def analyze_markdown_sections(
                         bool(body.standalone_prose_block_count)
                         for body in structure.section_bodies
                     ),
-                    total_list_items=sum(
-                        body.list_item_count for body in structure.section_bodies
-                    ),
+                    total_list_items=section_list_item_count,
                     unordered_list_items=sum(
                         body.unordered_list_item_count
                         for body in structure.section_bodies
@@ -1021,7 +1072,7 @@ def analyze_markdown_sections(
     )
 
     summary: dict[str, object] = {
-        "schema_version": 2,
+        "schema_version": 3,
         "scope": scope,
         "scope_definition": _scope_definition(scope),
         "scoped_files": int(counts["scoped_files"]),
@@ -1035,6 +1086,10 @@ def analyze_markdown_sections(
             "list_items": (
                 "unordered (-, +, *), ordered (1. or 1)), and task-list markers "
                 "outside fenced/indented code; nested items included"
+            ),
+            "document_list_presence": (
+                "at least one list item anywhere in the file, including content "
+                "before the first heading and files without headings"
             ),
             "list_content": (
                 "item-marker lines plus indented or lazy continuation lines and "
@@ -1307,6 +1362,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(f"Explicit sections: {full['explicit_sections']:,}")
     full_content = full["section_content"]
     assert isinstance(full_content, dict)
+    full_document_content = full["document_content"]
+    assert isinstance(full_document_content, dict)
+    print(
+        "Files with at least one list item: "
+        f"{full_document_content['files_with_list_items']:,} "
+        f"({full_document_content['files_with_list_item_share']:.2%} of all files)"
+    )
     print(
         f"Sections with list items: {full_content['sections_with_list_items']:,} "
         f"({full_content['sections_with_list_item_share']:.2%})"

@@ -1,0 +1,38 @@
+{
+  "typescript_blocks": 28002,
+  "files_with_typescript_blocks": 5463,
+  "features": {
+    "import": {
+      "blocks": 8555,
+      "pct": 30.55
+    },
+    "type_declaration": {
+      "blocks": 3404,
+      "pct": 12.16
+    },
+    "do_dont": {
+      "blocks": 3863,
+      "pct": 13.8
+    },
+    "function": {
+      "blocks": 12313,
+      "pct": 43.97
+    },
+    "component": {
+      "blocks": 2187,
+      "pct": 7.81
+    },
+    "test": {
+      "blocks": 863,
+      "pct": 3.08
+    },
+    "short": {
+      "blocks": 8662,
+      "pct": 30.93
+    },
+    "any_code_idiom": {
+      "blocks": 19852,
+      "pct": 70.89
+    }
+  }
+}
