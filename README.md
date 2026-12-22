@@ -297,6 +297,19 @@ Expected fenced-code values are 56,203 files and 294,698 blocks. Of those
 blocks, 219,646 have a language label. The explicit diagram count is 437
 Mermaid or PlantUML blocks in 225 files.
 
+Characterise what the TypeScript blocks contain (imports, type declarations,
+comments contrasting a correct and a wrong pattern, functions, components,
+tests). It uses the same blocks and aliases as `fenced_language_stats.py`:
+
+```console
+python scripts/typescript_block_idioms.py --db data/mined.db --output results/typescript_block_idioms.json
+```
+
+Expected values are 28,002 TypeScript blocks, of which 30.55% contain imports,
+12.16% declare types or interfaces, and 13.80% have comments that contrast a
+correct and a wrong pattern. A manual check of 25 random blocks of the last
+kind found 22 real contrasts, so the paper reports about one in eight.
+
 ### E. Natural language of prose
 
 Install the two optional detectors:

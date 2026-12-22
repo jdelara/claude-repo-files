@@ -1,0 +1,26 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Large external or generated files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.bin
+.analysis_cache/
+
+# Analysis outputs are regenerated locally
+results/*
+!results/README.md
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
