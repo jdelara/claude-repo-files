@@ -460,6 +460,25 @@ python scripts/curated_tree_check.py --db data/mined.db --context-db data/repo_c
 Expected values: 11,633 files in the dataset and 22,940 in the trees; files of
 at least 200 lines are 15.12% and 16.04%, and the median is 40 and 48 lines.
 
+The same measures are computed for the dataset and for the curated subset at
+both snapshots, using the complete trees (the first three numeric columns of
+the paper's Table 2):
+
+```console
+python scripts/curated_snapshot_metrics.py --db data/mined.db --context-db data/repo_context.db --output results/curated_snapshot_metrics.json
+```
+
+Expected values: 22,940 files in July and 22,436 in December; the median is 48
+and 46 lines, files of at least 200 lines are 16.04% and 15.36%, and files
+that import `AGENTS.md` are 10.33% and 14.27%. Copies are counted across the
+repositories of each population.
+
+The program also measures the files that are neither pointers nor empty
+(`files_with_own_content`). Expected values: root files have a median of 495
+words and a mean of 174.7 lines in the dataset, and 518 words and 161.8 lines
+in the July subset; 12.38% of the files created between the snapshots, in
+repositories with new commits, have at least 200 lines.
+
 ### L. Curated subset at two snapshots
 
 The curated subset is the repositories of `mined.db` with at least 10 stars

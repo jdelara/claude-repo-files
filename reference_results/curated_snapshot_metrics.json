@@ -1,0 +1,80 @@
+{
+  "curated_repositories": 8794,
+  "curated_repositories_available_in_december": 8770,
+  "populations": {
+    "dataset": {
+      "files": 108764,
+      "repositories": 92238,
+      "bytes_median": 2540,
+      "lines_median": 57,
+      "lines_p90": 311,
+      "words_median": 327,
+      "tokens_median": 685,
+      "pct_at_least_200_lines": 17.46,
+      "pct_at_least_500_lines": 5.23,
+      "pct_headed": 88.07,
+      "pct_lists": 78.42,
+      "pct_fenced": 51.67,
+      "pct_diagram": 0.21,
+      "pct_agents_import": 6.12,
+      "pct_copied_across_repositories": 13.85
+    },
+    "curated_july": {
+      "files": 22940,
+      "repositories": 8548,
+      "bytes_median": 2378,
+      "lines_median": 48,
+      "lines_p90": 287,
+      "words_median": 300,
+      "tokens_median": 652,
+      "pct_at_least_200_lines": 16.04,
+      "pct_at_least_500_lines": 3.78,
+      "pct_headed": 88.59,
+      "pct_lists": 76.01,
+      "pct_fenced": 46.22,
+      "pct_diagram": 0.36,
+      "pct_agents_import": 10.33,
+      "pct_copied_across_repositories": 12.11
+    },
+    "curated_december": {
+      "files": 22436,
+      "repositories": 7940,
+      "bytes_median": 2471,
+      "lines_median": 46,
+      "lines_p90": 280,
+      "words_median": 312,
+      "tokens_median": 677,
+      "pct_at_least_200_lines": 15.36,
+      "pct_at_least_500_lines": 3.74,
+      "pct_headed": 85.18,
+      "pct_lists": 72.84,
+      "pct_fenced": 41.72,
+      "pct_diagram": 0.35,
+      "pct_agents_import": 14.27,
+      "pct_copied_across_repositories": 13.77
+    }
+  },
+  "files_with_own_content": {
+    "dataset_root": {
+      "files": 68528,
+      "files_with_pointers_and_empty": 76015,
+      "words_median": 495,
+      "lines_mean": 174.7,
+      "pct_at_least_200_lines": 22.26
+    },
+    "curated_july_root": {
+      "files": 6809,
+      "files_with_pointers_and_empty": 8021,
+      "words_median": 518,
+      "lines_mean": 161.8,
+      "pct_at_least_200_lines": 23.28
+    },
+    "new_in_december": {
+      "files": 1656,
+      "files_with_pointers_and_empty": 2413,
+      "words_median": 519,
+      "lines_mean": 103.2,
+      "pct_at_least_200_lines": 12.38
+    }
+  }
+}
