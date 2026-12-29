@@ -399,13 +399,17 @@ def save_percentile_figure(
         else []
     )
 
-    figure, axes = plt.subplots(2, 2, figsize=(7.16, 4.55), sharey=True)
+    # The version with the legend below the panels has tighter vertical gaps; its
+    # height is reduced accordingly, so the panels have the same size in both.
+    figure, axes = plt.subplots(
+        2, 2, figsize=(7.16, 4.25 if estimate_weights else 4.55), sharey=True
+    )
     figure.subplots_adjust(
         left=0.09,
         right=0.985,
-        top=0.94,
-        bottom=0.19 if estimate_weights else 0.17,
-        hspace=0.68,
+        top=0.936 if estimate_weights else 0.94,
+        bottom=0.165 if estimate_weights else 0.17,
+        hspace=0.57 if estimate_weights else 0.68,
         wspace=0.18,
     )
 
