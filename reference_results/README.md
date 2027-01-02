@@ -22,5 +22,6 @@ The curated-subset results come from `data/repo_context.db`:
 `repo_context_summary.json` and `repo_context_summary.md` are the summary of
 `repo_context_analysis.py`, and `repo_context_repositories.csv` has one row per
 curated repository. `size_coverage_bias.json`, `curated_tree_check.json`,
+`curated_snapshot_metrics.json`,
 `risky_copied_instructions.json` and `duplicate_normalization_sensitivity.json`
 are the outputs of the programs of the same names (README sections K, M and N).

@@ -34,7 +34,7 @@ RELATIONS = {
     "import": ("Import (@AGENTS.md)", "full"),
     "symlink": ("Symbolic link", "full"),
     "identical_copy": ("Identical copy", "full"),
-    "prose_pointer_in_claude_md": ("Pointer in CLAUDE.md", "pointer"),
+    "prose_pointer_in_claude_md": ("Redirection in CLAUDE.md", "pointer"),
     "mention_in_claude_md": ("Mention in CLAUDE.md", "pointer"),
     "unconnected": ("No connection", "none"),
     "prose_pointer_in_agents_md": ("Reference in AGENTS.md only", "none"),
@@ -86,20 +86,20 @@ def save_figure(bars: list[Bar], total: int, output: Path) -> None:
     styles = {name: style for name, _, style in GROUPS}
     matplotlib.rcParams["hatch.color"] = INK
     matplotlib.rcParams["hatch.linewidth"] = 0.7
-    figure, axis = plt.subplots(figsize=(3.4, 2.2))
+    figure, axis = plt.subplots(figsize=(3.4, 2.1))
     positions = list(range(len(bars)))[::-1]
     for y, bar in zip(positions, bars):
         style = styles[bar.group]
         axis.barh(y, bar.pct, height=0.68, facecolor=style["facecolor"], hatch=style["hatch"],
                   edgecolor=INK, linewidth=0.8)
     for y, bar in zip(positions, bars):
-        axis.text(bar.pct + 0.6, y, f"{bar.pct:.1f}% ({bar.count:,})", va="center", fontsize=7.5, color="#222222")
+        axis.text(bar.pct + 0.6, y, f"{bar.pct:.2f}% ({bar.count:,})", va="center", fontsize=7.5, color="#222222")
     axis.set_yticks(positions, [bar.label for bar in bars])
     limit = max(bar.pct for bar in bars) * 1.34
     axis.set_xlim(0, limit)
     axis.set_xticks(range(0, int(limit) + 1, 10))
     axis.xaxis.set_major_formatter(lambda value, _: f"{value:.0f}%")
-    axis.set_xlabel(f"Share of repositories with both root files (n={total:,})")
+    axis.set_xlabel(f"% of repositories with both files in the root folder (n={total:,})")
     axis.xaxis.grid(True, color="#E5E5E5", linewidth=0.6)
     axis.set_axisbelow(True)
     for side in ("top", "right"):
@@ -110,12 +110,14 @@ def save_figure(bars: list[Bar], total: int, output: Path) -> None:
     axis.tick_params(axis="y", length=0)
     axis.legend(handles=[Patch(facecolor=style["facecolor"], hatch=style["hatch"], edgecolor=INK, linewidth=0.8,
                                label=label) for _, label, style in GROUPS],
-                title="AGENTS.md content at launch:", title_fontsize=7.3, loc="lower left", bbox_to_anchor=(-0.02, 1.0),
+                loc="lower left", bbox_to_anchor=(0, 1.0),
                 ncol=3, fontsize=7.3, frameon=False, handlelength=1.6, handleheight=1.0, columnspacing=1.0, alignment="left",
-                borderaxespad=0.2)
+                borderaxespad=0.6, borderpad=0)
     figure.tight_layout(pad=0.3)
+    box = axis.get_position()  # centre the long label on the whole drawing, not on the axis
+    axis.xaxis.label.set_x((0.61 - box.x0) / box.width)
     output.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(output, bbox_inches="tight")
+    figure.savefig(output, bbox_inches="tight", pad_inches=0.01)
     plt.close(figure)
 
 
