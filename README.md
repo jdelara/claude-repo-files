@@ -273,6 +273,19 @@ the median is 4 items and the 90th percentile is 10. Exactly 351,664 sections
 (27.44%) are list-only, 218,479 (17.05%) are prose-only, and 138,208 (10.79%)
 are empty.
 
+Count the files that start with the opening written by the `/init` command of
+Claude Code, and compare their headings, size and fenced blocks with those of
+the other files:
+
+```console
+python scripts/init_opening_stats.py --db data/mined.db --output results/init_opening_stats.json
+```
+
+Expected values are 23,369 files (21.49%) in 23,090 repositories (25.03%). Among
+the files with headings, 60.81% of those with the opening have an "Architecture"
+heading, against 10.06% of the rest. The opening indicates that `/init` was used,
+but does not prove it.
+
 ### D. Fenced code and diagram notation
 
 Count fenced-code language labels and normalize common aliases:

@@ -1,0 +1,83 @@
+{
+  "files": 108764,
+  "repositories": 92238,
+  "opening_files_pct": 21.49,
+  "opening_repositories": 23090,
+  "opening_repositories_pct": 25.03,
+  "opening_distinct_contents": 22792,
+  "heading_files_with_opening_pct": {
+    "architecture": 66.12,
+    "project overview": 63.0,
+    "overview": 35.0,
+    "commands": 56.41,
+    "testing": 42.29
+  },
+  "groups": {
+    "with_opening": {
+      "files": 23369,
+      "median_lines": 93,
+      "long_files": 4489,
+      "long_files_pct": 19.21,
+      "headed_files": 23368,
+      "fenced_files": 19627,
+      "fenced_files_pct": 83.99,
+      "shell_files": 17819,
+      "shell_pct_of_fenced": 90.79,
+      "headings": {
+        "architecture": {
+          "files": 14211,
+          "pct_of_headed": 60.81
+        },
+        "project overview": {
+          "files": 10716,
+          "pct_of_headed": 45.86
+        },
+        "overview": {
+          "files": 1085,
+          "pct_of_headed": 4.64
+        },
+        "commands": {
+          "files": 6996,
+          "pct_of_headed": 29.94
+        },
+        "testing": {
+          "files": 3531,
+          "pct_of_headed": 15.11
+        }
+      }
+    },
+    "without_opening": {
+      "files": 85395,
+      "median_lines": 40,
+      "long_files": 14499,
+      "long_files_pct": 16.98,
+      "headed_files": 72420,
+      "fenced_files": 36576,
+      "fenced_files_pct": 42.83,
+      "shell_files": 23405,
+      "shell_pct_of_fenced": 63.99,
+      "headings": {
+        "architecture": {
+          "files": 7282,
+          "pct_of_headed": 10.06
+        },
+        "project overview": {
+          "files": 6294,
+          "pct_of_headed": 8.69
+        },
+        "overview": {
+          "files": 2015,
+          "pct_of_headed": 2.78
+        },
+        "commands": {
+          "files": 5407,
+          "pct_of_headed": 7.47
+        },
+        "testing": {
+          "files": 4818,
+          "pct_of_headed": 6.65
+        }
+      }
+    }
+  }
+}
